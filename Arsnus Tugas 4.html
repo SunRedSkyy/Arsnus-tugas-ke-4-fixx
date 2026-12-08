@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Paradox of Vernacular Choice</title>
+<meta name="claude:search" content="Pameran penelitian arsitektur interaktif 15 slide dengan maket 3D aksonometri. Membandingkan Souraja dan Huntap Mandiri Mamboro lewat Processual Authenticity, dengan simulasi pilihan hunian dan diagram 39 keluarga.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F4EF;--ink:#242424;--muted:#6a6a62;--line:#d9d6cb;--paper:#fbfaf7;--timber:#A58A68;--huntap:#8B969B;--community:#286B62;--arkom:#5488A4;--gov:#77818B;--royal:#B69A58;--craft:#AA8158;--cont:#568C72;--trans:#BE7954;--unknown:#B4B4AF}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:15px}
+button{font:inherit;font-size:13px;background:transparent;color:var(--ink);border:1px solid #b9b6aa;border-radius:2px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed="true"],button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--arkom);outline-offset:2px}
+a{color:#2d6481}
+#app{display:grid;height:100vh;grid-template-columns:222px minmax(0,1fr) minmax(320px,31%);grid-template-rows:54px minmax(0,1fr) auto;grid-template-areas:"top top top" "side view panel" "bottom bottom bottom"}
+body.present #app{grid-template-columns:0 minmax(0,1fr) minmax(320px,28%)}
+body.present #side{display:none}
+body.expand #app{grid-template-columns:222px minmax(0,1fr) minmax(420px,48%)}
+body.present.expand #app{grid-template-columns:0 minmax(0,1fr) minmax(420px,48%)}
+#top{grid-area:top;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--ink);min-width:0}
+.brand{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden}
+.brand b{font-size:14px;letter-spacing:.06em;font-weight:800;margin-right:12px}
+.brand span{font-size:12px;color:var(--muted)}
+#chapterNow{font-size:12px;font-weight:600;white-space:nowrap}
+#slideNow{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+#side{grid-area:side;overflow:auto;border-right:1px solid var(--line);padding:8px 0}
+#side h3{font-size:11px;letter-spacing:.08em;margin:12px 14px 4px;color:var(--muted)}
+#side button{display:flex;gap:8px;width:100%;border:0;border-left:3px solid transparent;border-radius:0;text-align:left;padding:5px 12px;font-size:12.5px;line-height:1.3}
+#side button i{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+#side button[aria-current="true"]{border-left-color:var(--community);background:#e9e7de;font-weight:700}
+#view{grid-area:view;display:flex;flex-direction:column;min-width:0;min-height:0}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#leaders,#labels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#labels button{position:absolute;left:0;top:0;pointer-events:auto;background:rgba(251,250,247,.95);font-size:12px;font-weight:600;padding:3px 7px;white-space:nowrap;border-color:#aaa79b;display:flex;align-items:center;gap:5px}
+#labels button i{width:8px;height:8px;border-radius:50%;flex:none}
+#labels button.plain{cursor:default}
+#headline{position:absolute;left:18px;top:12px;right:200px;display:flex;gap:14px;pointer-events:none}
+#headline .num{font-size:40px;font-weight:800;line-height:.95;color:var(--community)}
+#headline h1{margin:0;font-size:clamp(19px,2vw,32px);line-height:1.08;letter-spacing:-.01em;font-weight:800}
+#headline p{margin:5px 0 0;font-size:clamp(12px,1.05vw,17px);color:var(--muted);max-width:62ch}
+#badge{position:absolute;right:12px;top:12px;font-size:11px;border:1px dashed #8d8a7f;padding:3px 8px;background:var(--paper);max-width:180px;text-align:center}
+#legend{position:absolute;left:14px;bottom:8px;right:14px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;pointer-events:none;color:#44443f}
+#legend span{display:flex;align-items:center;gap:5px;background:rgba(245,244,239,.85);padding:1px 3px}
+#legend i{width:10px;height:10px;display:inline-block}
+#legend i.solid,#legend i.dashed,#legend i.dotted{width:24px;height:0;border-top:2px solid var(--ink)}
+#legend i.dashed{border-top-style:dashed}#legend i.dotted{border-top-style:dotted;border-top-width:3px}
+#card{position:absolute;right:12px;bottom:38px;width:min(320px,70%);max-height:70%;overflow:auto;background:var(--paper);border:1px solid var(--ink);padding:12px 14px;font-size:13px;line-height:1.45;z-index:5}
+#card h4{margin:0 26px 6px 0;font-size:15px}
+#card dl{margin:6px 0 0}#card dt{font-size:11px;font-weight:700;color:var(--muted);margin-top:6px}#card dd{margin:0}
+#card .x{position:absolute;right:6px;top:6px;padding:1px 7px}
+#controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 14px;border-top:1px solid var(--line);min-height:48px}
+#controls label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+#controls input[type=range]{width:200px;accent-color:var(--community)}
+#controls .note{font-size:12px;color:var(--muted)}
+#panel{grid-area:panel;overflow:auto;border-left:1px solid var(--ink);background:var(--paper);padding:18px 22px 40px;line-height:1.6;min-width:0}
+#panel h2{margin:0;font-size:clamp(20px,1.7vw,28px);line-height:1.12}
+#panel .sub{margin:4px 0 12px;color:var(--muted);font-size:14px}
+#panel .caption{font-size:clamp(17px,1.25vw,21px);line-height:1.35;font-weight:600;border-left:4px solid var(--community);padding-left:12px;margin:0 0 14px}
+#panel h3{font-size:12px;letter-spacing:.07em;border-top:1px solid var(--ink);padding-top:8px;margin:20px 0 8px}
+#panel .explain p{margin:0 0 10px;font-size:clamp(15px,1.02vw,17px)}
+#panel .take{margin:16px 0 0;font-size:18px;font-weight:700;line-height:1.3;border:1px solid var(--ink);padding:10px 12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.35;margin:4px 0 10px}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;color:var(--muted)}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:1px 6px;margin:6px 0 4px;color:#fff}
+.tag.doc{background:var(--community)}.tag.int{background:#8a5434}.tag.sim{background:#5b6068}
+.big{display:flex;flex-wrap:wrap;gap:10px 22px;margin:4px 0 8px}
+.big div b{display:block;font-size:clamp(30px,2.6vw,44px);line-height:1;font-variant-numeric:tabular-nums}
+.big div span{font-size:12px;color:var(--muted)}
+.limit{font-size:12.5px;color:#55554e;background:#eeece4;padding:8px 10px;margin:8px 0;line-height:1.5}
+.src{font-size:12px;line-height:1.5}
+svg.chart{width:100%;height:auto;display:block;font-family:inherit}
+.sim{border:2px dashed var(--community);padding:10px 12px;margin:0 0 14px}
+.sim h4{margin:6px 0 6px;font-size:13px}
+.sim .opts{display:flex;flex-wrap:wrap;gap:6px}
+.sim .out{font-weight:700;margin:8px 0 0}
+#bottom{grid-area:bottom;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 14px;border-top:1px solid var(--ink)}
+#progress{margin-left:auto;display:flex;gap:10px}
+#progress div{display:flex;gap:2px;align-items:center}
+#progress div::before{content:attr(data-ch);font-size:10px;color:var(--muted);margin-right:2px}
+#progress button{width:13px;height:13px;padding:0;border-radius:0}
+#progress button.done{background:#a9bdb8}
+#progress button[aria-current="true"]{background:var(--community);border-color:var(--community)}
+#modal{position:fixed;inset:0;background:rgba(36,36,36,.55);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
+#modal[hidden],#card[hidden],#fallback[hidden]{display:none}
+#modal .box{background:var(--paper);max-width:780px;max-height:100%;overflow:auto;padding:22px 26px;line-height:1.55;font-size:13px;width:100%}
+#modalClose{float:right}
+#fallback{position:absolute;inset:90px 20px 40px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed var(--ink);padding:24px;background:var(--bg)}
+@media (max-width:1100px){#app{grid-template-columns:0 minmax(0,1fr) 340px!important}#side{display:none}.brand span,#chapterNow{display:none}}
+@media (max-width:760px){
+ html,body{height:auto}
+ #app{display:block;height:auto}
+ #top{height:auto;flex-wrap:wrap;padding:8px 10px;gap:8px}
+ .brand{width:100%}
+ #stage{height:62vh;flex:none}
+ #headline{right:12px;top:8px}#headline .num{font-size:26px}
+ #badge{top:92px;right:8px;font-size:9.5px}
+ #panel{border-left:0;border-top:1px solid var(--ink)}
+ #bottom{position:sticky;bottom:0;background:var(--bg);z-index:8;flex-wrap:nowrap;overflow-x:auto}
+ #bottom button{flex:none}
+ #progress{display:none}
+}
+body.reduced *{animation:none!important;transition:none!important}
+.flow{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.flow li{display:grid;grid-template-columns:98px 1fr;gap:8px;font-size:12.5px;line-height:1.35;padding:4px 6px;border-bottom:1px solid var(--line)}
+.flow li b{font-size:10.5px;letter-spacing:.05em;color:var(--muted);padding-top:2px}
+.flow li.unv{border:1px dashed #77776f;background:#eeede8}
+.flow li.on{background:#cfe0da}
+.flow em{font-style:normal;font-weight:700;font-size:11px}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand"><b>THE PARADOX OF VERNACULAR CHOICE</b><span>Processual Authenticity · Souraja &amp; Huntap Mandiri Mamboro · Arsitektur ITS</span></div>
+    <div id="chapterNow" aria-live="polite"></div>
+    <div id="slideNow"></div>
+    <button id="btnPresent" aria-pressed="false" title="Sembunyikan sidebar (P)">Mode Presentasi</button>
+    <button id="btnFull" title="Layar penuh (F)">Fullscreen</button>
+    <button id="btnSources">Sources</button>
+  </header>
+  <nav id="side" aria-label="Daftar slide"></nav>
+  <main id="view">
+    <div id="stage">
+      <canvas id="gl" role="img" aria-label="Model aksonometri tiga dimensi"></canvas>
+      <svg id="leaders" aria-hidden="true"></svg>
+      <div id="labels"></div>
+      <div id="headline"><div class="num"></div><div><h1></h1><p></p></div></div>
+      <div id="badge">Conceptual Architectural Model</div>
+      <div id="legend"></div>
+      <div id="card" hidden role="dialog" aria-label="Detail anotasi"></div>
+      <div id="fallback" hidden></div>
+    </div>
+    <div id="controls" role="toolbar" aria-label="Interaksi slide"></div>
+  </main>
+  <aside id="panel" tabindex="0" aria-label="Penjelasan slide"></aside>
+  <footer id="bottom">
+    <button id="btnPrev">← Previous</button>
+    <button id="btnNext" class="primary">Next →</button>
+    <button id="btnPlay">▶ Play Scene</button>
+    <button id="btnReset">Reset Scene</button>
+    <button id="btnAnno" aria-pressed="true">Annotations</button>
+    <button id="btnExpand" aria-pressed="false">Expand Explanation</button>
+    <button id="btnMotion" aria-pressed="false">Reduced Motion</button>
+    <div id="progress" aria-label="Progres cerita"></div>
+  </footer>
+</div>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-label="Sumber dan ringkasan"><div class="box"><button id="modalClose">Tutup ✕</button><div id="modalBody"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+'use strict';
+/* ===== historicalResearchData: read-only ===== */
+function deepFreeze(o){Object.values(o).forEach(v=>{if(v&&typeof v==='object')deepFreeze(v)});return Object.freeze(o)}
+const historicalResearchData=deepFreeze({
+  souraja:{length:31.48,width:11.31,boundingArea:356.04,roofPitch:30,facing:90},
+  huntap:{floorArea:36,underArea:36,roofPitch:30,facing:247.5,tmax:34.6,comfortMax:29.06,delta:5.54,airMin:0.142,airMax:1.564},
+  choice:{total:39,stilt:10,ground:29,pctStilt:25.64,pctGround:74.36,ratio:2.9,costStilt:60,costGround:50},
+  project:{homes:38,residents:156,certified:21,extraMen:30,extraWomen:5,total:'Rp8,4 miliar'},
+  TW:0.600,TB:0.899,facingIndex:0.875,axisIndex:0.250,TS:0.000,CAI:0.833,CAIcoverage:60,CAIrange:[0.50,0.90],
+  P:[3,3,4,null,null]
+});
+/* ===== userSimulationState: hanya slide 13 ===== */
+const userSimulationState={context:null,choice:null};
+
+const CHAPTERS=[['I','The Question',[0,1,2]],['II','The Actors',[3,4]],['III','The Product',[5,6,7,8,9,10]],['IV','The Decision',[11,12,13]],['V','The Answer',[14]]];
+
+const REF={
+ zub:['Zubaidi, F. (2009). Arsitektur Kaili sebagai proses dan produk vernakular. RUANG: Jurnal Arsitektur, 1(1), 27–37.','https://jurnalruang.arsitektur.fatek.untad.ac.id/index.php/JURNALRUANG/article/view/103','Zubaidi (2009)'],
+ bas:['Bassaleng, A. J. R. (2011). Performa termal bangunan tradisional Souraja. RUANG: Jurnal Arsitektur, 3(2).','https://jurnalruang.arsitektur.fatek.untad.ac.id/index.php/JURNALRUANG/article/view/131','Bassaleng (2011)'],
+ fit:['Fitriaty, P., Basri, I. S., Bassaleng, A. J. R., Burhany, N. R., & Butudoka, Z. (2024). Thermal performance analysis of affordable house in the equatorial coastal area of the tropics. INJURITY, 3(2), 170–178.','https://doi.org/10.58631/injurity.v3i2.178','Fitriaty et al. (2024)'],
+ wh:['World Habitat. (2021). Building homes collectively for better habitat.','https://world-habitat.org/awards/winners/building-homes-collectively-for-better-habitat/','World Habitat (2021)'],
+ ark21:['ARKOM Indonesia. (2021). Building homes collectively for better habitat (memuat rincian pilihan tipe, biaya, dan pendanaan).','https://www.arkomindonesia.id/2021/12/29/building-homes-collectively-for-better-habitat/','ARKOM Indonesia (2021)'],
+ mplus:['ARKOM Indonesia. (2019–2020). Post-disaster community participative workshop, Palu–Donggala [Arsip]. M+ Museum.','https://www.mplus.org.hk/en/collection/archives/photographs-and-drawings-post-disaster-community-participative-workshop-palu-donggala-indonesia-ca75-2/','Arsip ARKOM, M+'],
+ arn:['Arnstein, S. R. (1969). A ladder of citizen participation. Journal of the American Institute of Planners, 35(4), 216–224.','https://doi.org/10.1080/01944366908977225','Arnstein (1969)'],
+ tur:['Turner, J. F. C. (1976). Housing by people: Towards autonomy in building environments. Marion Boyars.','','Turner (1976)'],
+ nara:['ICOMOS. (1994). The Nara document on authenticity.','https://icomosjapan.org/static/homepage/charter/declaration1994.pdf','ICOMOS (1994)'],
+ ico:['ICOMOS. (1999). Charter on the built vernacular heritage.','https://ciav.icomos.org/charter-on-the-built-vernacular-herigage-english/','ICOMOS (1999)'],
+ feng:['Feng, H., & Xiao, J. (2021). Dynamic authenticity: Understanding and conserving Mosuo dwellings in China in transitions. Sustainability, 13(1), 143.','https://doi.org/10.3390/su13010143','Feng & Xiao (2021)'],
+ palu:['Pemerintah Kota Palu. (2021). Banua Oge.','https://palukota.go.id/banua-oge/','Pemerintah Kota Palu'],
+ kel:['Suwanda, R. I., & Pradana, R. D. (2026). The paradox of vernacular choice [Laporan Tugas 4, Kelompok 7]. Departemen Arsitektur ITS. (Sumber integrasi utama; tidak daring.)','','Laporan Kelompok 7 (2026)']
+};
+
+const H=historicalResearchData;
+const id=(n,d=3)=>n.toFixed(d).replace('.',',');
+function table(head,rows){return '<table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const DOC='<span class="tag doc">DOCUMENTED DATA</span>',INT='<span class="tag int">ANALYTICAL INTERPRETATION</span>',SIM='<span class="tag sim">CONCEPTUAL SIMULATION</span>';
+const big=a=>'<div class="big">'+a.map(([v,l])=>'<div><b>'+v+'</b><span>'+l+'</span></div>').join('')+'</div>';
+const limit=t=>'<div class="limit"><b>Keterbatasan.</b> '+t+'</div>';
+function bars(items,max,label){const h=items.length*30+6;return '<svg class="chart" viewBox="0 0 360 '+h+'" role="img" aria-label="'+label+'">'+items.map((it,i)=>{const y=i*30+6,v=it[1];const w=v==null?190:Math.max(2,v/max*190);return '<text x="0" y="'+(y+13)+'" font-size="11">'+it[0]+'</text><rect x="112" y="'+y+'" width="'+w+'" height="18" fill="'+(v==null?'none':it[2])+'"'+(v==null?' stroke="#8d8a7f" stroke-dasharray="4 3"':'')+'/><text x="'+(v==null?118:118+w)+'" y="'+(y+13)+'" font-size="11" font-weight="700">'+it[3]+'</text>'}).join('')+'</svg>'}
+
+/* ===== 15 slide: judul, narasi, bukti ===== */
+const SLIDES=[
+{t:'Two Buildings, Two Contexts',s:'Arsitektur tradisional dan kontemporer dalam konteks kehidupan yang berbeda.',c:'Tipologi serupa, tetapi dibentuk oleh konteks dan kebutuhan masyarakat yang berbeda.',
+x:['Souraja dan Huntap Mandiri Mamboro merupakan dua objek arsitektur yang berada dalam konteks regional Palu, Sulawesi Tengah. Souraja dibangun dalam konteks kehidupan kerajaan Kaili pada akhir abad ke-19, sedangkan Huntap Mamboro terbentuk melalui proses pemulihan masyarakat setelah bencana tahun 2018. Meskipun keduanya memiliki konfigurasi rumah panggung, latar belakang sosial, fungsi, skala, dan teknologi konstruksinya berbeda.','Souraja merepresentasikan kebutuhan kediaman kerajaan, penyelenggaraan kegiatan adat, dan hubungan ruang dengan hierarki sosial. Sebaliknya, Huntap Mamboro merespons kebutuhan hunian keluarga penyintas, pemulihan mata pencaharian, keterbatasan ekonomi, dan teknologi rekonstruksi kontemporer. Oleh karena itu, kesamaan bentuk kedua bangunan tidak cukup digunakan untuk menjelaskan hubungan arsitektur tradisional dan kontemporer.','Penelitian ini membandingkan produk fisik sekaligus proses pembentukan arsitektur. Figur manusia digunakan untuk menunjukkan bahwa bangunan selalu berkaitan dengan aktor, kebutuhan, pengetahuan, dan keputusan. Perbandingan ini tidak mengasumsikan Huntap sebagai turunan langsung Souraja. Kedua bangunan digunakan untuk memahami bagaimana karakter arsitektur Nusantara dapat bertahan atau berubah ketika konteks pembentukannya mengalami transformasi.'],
+take:'Architecture is a product of its social context.',
+e:()=>DOC+table(['Aspek','Souraja','Huntap Mamboro'],[['Lokasi','Lere, Palu Barat','Mamboro, Palu Utara'],['Periode','1892 (riwayat lokal)','2019–2020'],['Fungsi','Kediaman kerajaan dan adat','Hunian keluarga penyintas'],['Prakarsa','Kerajaan','Warga, ARKOM, dan mitra']])+SIM+limit('Figur aktor Souraja bersifat simbolis; tidak mewakili individu, jumlah pekerja, pakaian, atau struktur otoritas historis.'),
+r:['palu','bas','wh','fit']},
+
+{t:'What Makes Architecture Authentic?',s:'Apakah keaslian berada pada bentuk atau proses?',c:'Kesamaan bentuk belum tentu menunjukkan kesamaan proses pembentukan arsitektur.',
+x:['Keaslian arsitektur vernakular sering dikaitkan dengan penggunaan bentuk, material, ornamen, dan teknik konstruksi tradisional. Namun, penilaian berdasarkan karakter visual saja dapat mengabaikan hubungan antara arsitektur dan masyarakat yang membentuknya. Sebuah bangunan dapat mempertahankan siluet tradisional, tetapi dibangun melalui sistem keputusan yang berbeda dari konteks asalnya. Sebaliknya, bangunan yang mengalami perubahan bentuk dapat tetap memiliki keterikatan kuat dengan kebutuhan dan kehidupan masyarakat lokal.','Processual Authenticity digunakan sebagai perspektif untuk meninjau keaslian melalui proses pembentukan arsitektur. Perspektif ini tidak menghapus pentingnya material maupun bentuk tradisional, tetapi memperluas pembahasan menuju otoritas masyarakat, keberlanjutan pengetahuan, dan kemampuan beradaptasi.','Dalam penelitian ini, Wujud, Bentuk, dan Siluet digunakan untuk mengidentifikasi perubahan produk fisik. Variabel Proses digunakan untuk mengevaluasi peran masyarakat dalam menentukan keputusan. Kedua kelompok variabel tidak diperlakukan sebagai ukuran yang identik. Dengan memisahkan keduanya, penelitian dapat menguji kemungkinan bahwa perubahan bentuk merupakan salah satu cara masyarakat menyesuaikan tradisi dengan kebutuhan masa kini, tanpa langsung menyatakan bahwa perubahan tersebut meningkatkan atau menurunkan keaslian.'],
+take:'Authenticity cannot be understood through appearance alone.',
+e:()=>INT+table(['Physical Authenticity (produk)','Processual Authenticity (proses)'],[['Atap, kolom','Masyarakat sebagai aktor'],['Material','Kebutuhan penghuni'],['Siluet','Pemilihan alternatif dan keputusan']])+'<p class="src"><b>Pertanyaan utama:</b> Apakah keaslian arsitektur vernakular hanya ditentukan oleh kontinuitas bentuk tradisional, atau juga oleh kemampuan masyarakat untuk menentukan dan mengadaptasi arsitekturnya sendiri?</p><p class="src"><b>Proposisi:</b> Kontinuitas proses vernakular tidak selalu menghasilkan kontinuitas bentuk vernakular.</p>'+limit('Prinsip konservasi ICOMOS dipakai sebagai lensa interpretatif, bukan sertifikasi keaslian hunian baru.'),
+r:['nara','ico','feng']},
+
+{t:'Theoretical Framework',s:'Vernacular architecture as product and process.',c:'Arsitektur vernakular merupakan produk fisik sekaligus proses pembentukan oleh masyarakat.',
+x:['Kerangka penelitian dibangun melalui sintesis beberapa literatur yang membahas arsitektur vernakular, keaslian, dan partisipasi masyarakat. Zubaidi (2009) menjelaskan arsitektur Kaili melalui hubungan antara proses pembentukan dan produk arsitektur. Perspektif tersebut memberikan landasan lokal bahwa bangunan tidak dapat dipisahkan dari pengetahuan, pengalaman, dan respons masyarakat terhadap lingkungannya.','Turner (1976) menekankan pentingnya kendali penghuni dalam menentukan lingkungan bermukim, sedangkan Arnstein (1969) membedakan tingkat partisipasi berdasarkan distribusi kekuasaan dalam pengambilan keputusan. Kedua pemikiran tersebut digunakan untuk merumuskan indikator Community Agency. Sementara itu, Feng dan Xiao (2021) serta dokumen ICOMOS memberikan landasan untuk memahami keaslian sebagai kondisi yang berkaitan dengan budaya hidup, praktik membangun, dan perubahan konteks.','Berdasarkan sintesis tersebut, penelitian mengembangkan metode W–B–S–P. Wujud, Bentuk, dan Siluet mengidentifikasi perubahan fisik, sedangkan Proses meninjau otoritas pembentukan arsitektur. Variabel P dan Community Agency Index merupakan pengembangan eksploratif penelitian kelompok, bukan metode baku yang secara langsung dirumuskan oleh seluruh literatur tersebut. Kerangka ini digunakan untuk memahami transformasi secara kritis tanpa menyederhanakan autentisitas menjadi satu angka.'],
+take:'Product and process must be examined independently.',
+e:()=>INT+table(['Lapisan','Yang dibaca'],[['W — Wujud','Material dan elemen fisik'],['B — Bentuk','Skala, geometri, orientasi'],['S — Siluet','Profil tipologis'],['P — Proses','Otoritas keputusan (perluasan usulan kelompok)']])+limit('W–B–S berasal dari interpretasi diagram perkuliahan. Atribusi metode asli W–B–S kepada Johan Silas belum terverifikasi. P adalah perluasan usulan kelompok.'),
+r:['zub','tur','arn','feng','nara','ico']},
+
+{t:'Identifying the Architecture',s:'Souraja dan Huntap sebagai dua produk arsitektur.',c:'Perbedaan pengguna dan fungsi tercermin dalam skala, organisasi ruang, dan karakter bangunan.',
+x:['Identifikasi arsitektur dilakukan untuk memahami karakter dasar kedua objek sebelum menganalisis transformasinya. Souraja memiliki massa memanjang dengan dimensi horizontal referensi sekitar 31,48 × 11,31 meter berdasarkan penelitian Bassaleng (2011). Bangunan menggunakan konfigurasi panggung, konstruksi kayu, atap pelana, serambi, dan pembagian ruang yang berkaitan dengan kehidupan kerajaan.','Huntap Mamboro merupakan hunian keluarga dengan skala lebih kecil. Penelitian Fitriaty et al. (2024) mendokumentasikan luas lantai hunian sekitar 36 meter persegi dan ruang bawah multifungsi dengan luas yang sebanding. Bangunan menggabungkan sistem struktur RISHA dengan sejumlah komponen kayu. Konfigurasi rumah panggung masih dapat dikenali meskipun karakter material dan organisasi ruang mengalami perubahan.','Perbedaan skala kedua bangunan berkaitan dengan perbedaan fungsi dan konteks pengguna. Oleh sebab itu, visualisasi menyediakan mode skala referensi dan mode normalisasi proporsi. Mode pertama membantu memahami perbedaan ukuran, sedangkan mode kedua membantu membandingkan karakter geometris. Perbandingan tersebut tidak dimaksudkan untuk menyatakan bahwa seluruh dimensi dan proporsi telah terukur. Bagian model yang tidak memiliki data lengkap harus tetap ditandai sebagai geometri konseptual.'],
+take:'Different users produce different architectural requirements.',
+e:()=>DOC+big([['31,48 × 11,31','meter, dimensi referensi Souraja'],['36 m²','lantai hunian Huntap']])+table(['','Souraja','Huntap panggung'],[['Massa','Memanjang','Kompak'],['Pengguna','Keluarga kerajaan','Keluarga penyintas'],['Struktur','Kayu','RISHA + kayu']])+limit('36 m² adalah luas, bukan bukti dimensi 6 × 6 m. Tinggi, jarak kolom, bukaan, dan ornamen pada model adalah geometri konseptual.'),
+r:['bas','fit','palu']},
+
+{t:'Who Shapes Architecture?',s:'Pemetaan aktor dan distribusi otoritas.',c:'Memahami arsitektur membutuhkan identifikasi terhadap pihak yang berwenang membentuknya.',
+x:['Pemetaan aktor dilakukan untuk memahami siapa yang terlibat dalam pembentukan kedua objek arsitektur. Pada Souraja, dokumentasi sejarah mengidentifikasi kerajaan sebagai inisiator pembangunan. Pengrajin tradisional terlibat dalam pelaksanaan konstruksi, tetapi informasi mengenai pembagian otoritas perancangan, pilihan material, dan keputusan ruang belum tersedia secara memadai. Karena itu, prakarsa kerajaan tidak dapat langsung disamakan dengan ketiadaan peran masyarakat atau pengrajin.','Pada Huntap Mamboro, dokumentasi World Habitat dan arsip ARKOM memperlihatkan proses pembangunan yang melibatkan masyarakat penyintas, pendamping teknis, pemerintah, dan mitra pembangunan. Masyarakat memiliki peran dalam beberapa keputusan, antara lain pengusulan lokasi, perencanaan permukiman, dan pemilihan tipologi hunian. ARKOM berperan sebagai pendamping teknis, sementara pemerintah terlibat dalam persetujuan dan pengaturan pembangunan.','Pemetaan aktor tidak dimaksudkan untuk membandingkan jumlah pihak yang terlibat. Fokus penelitian adalah distribusi otoritas pada keputusan tertentu. Melalui pemisahan antara prakarsa, konsultasi, kolaborasi, persetujuan, dan kontrol penghuni, penelitian dapat memahami peran masyarakat tanpa mengasumsikan bahwa semua keputusan pembangunan berada sepenuhnya di tangan mereka.'],
+take:'Participation and decision-making authority are not identical.',
+e:()=>DOC+table(['Aktor','Peran','Status bukti'],[['Raja Yodjokodi','Prakarsa Souraja','Terdokumentasi'],['Pengrajin Souraja','Pelaksanaan; otoritas desain tidak diketahui','Belum terverifikasi'],['Warga Mamboro','Lokasi, tata ruang, tipologi','Terdokumentasi'],['ARKOM','Pendamping teknis','Terdokumentasi'],['Pemerintah','Persetujuan lokasi, pendanaan','Terdokumentasi'],['Tenaga konstruksi','Pelaksanaan','Terdokumentasi']])+limit('Souraja tidak diberi skor partisipasi. Data kosong ditulis N/D, bukan nol.'),
+r:['palu','wh','mplus']},
+
+{t:'Wujud: Material Transformation',s:'Perubahan manifestasi fisik arsitektur.',c:'Material dan elemen fisik berubah, tetapi sebagian karakter tradisional tetap digunakan.',
+x:['Transformasi wujud menunjukkan perubahan manifestasi fisik bangunan melalui material, elemen konstruksi, dan komponen arsitektur. Souraja menggunakan konstruksi kayu sebagai karakter utama, sedangkan Huntap Mamboro memanfaatkan sistem struktur beton pracetak RISHA yang dikombinasikan dengan komponen kayu. Perubahan tersebut menunjukkan bahwa penggunaan teknologi kontemporer tidak selalu menghilangkan seluruh material tradisional.','Berdasarkan lima indikator yang dapat dibandingkan, tiga indikator mengalami perubahan kategori, yaitu struktur utama, plafon, dan ventilasi loteng. Dua indikator lainnya, yaitu material dinding dan lantai, masih mempertahankan penggunaan kayu. Pengodean biner menghasilkan indeks transformasi wujud sebesar 0,600. Nilai tersebut merupakan ringkasan perubahan indikator, bukan persentase luas fisik bangunan yang berubah.','Dalam perspektif Processual Authenticity, perubahan material membuka pertanyaan mengenai pihak yang menentukan penggunaan teknologi baru. Dokumentasi proyek memperlihatkan adanya keterlibatan masyarakat dalam konstruksi dan transfer pengetahuan, tetapi belum cukup menjelaskan otoritas akhir masyarakat terhadap setiap keputusan material. Oleh sebab itu, visualisasi harus memisahkan bukti perubahan wujud dari bukti distribusi kewenangan. Perubahan material dapat dianalisis secara fisik tanpa menganggap seluruh transformasi tersebut merupakan keputusan langsung penghuni.'],
+take:'Material transformation does not automatically erase local building practices.',
+e:()=>INT+table(['Indikator','Souraja','Huntap','Skor'],[['Struktur utama','Kayu','RISHA','1'],['Dinding','Kayu','Kayu','0'],['Lantai','Kayu','Kayu','0'],['Plafon','Ada','Tidak ada','1'],['Ventilasi loteng','Ada','Tidak tersedia','1']])+big([[id(H.TW),'T_W = 3/5 · cakupan 5 dari 10 indikator']])+limit('Bukan 60% perubahan luas fisik. Penutup atap historis, sambungan, rasio bukaan, ornamen, dan tangga belum dapat dikodekan.'),
+r:['bas','fit','wh']},
+
+{t:'Bentuk: Geometric Transformation',s:'Perubahan skala, geometri, dan konfigurasi.',c:'Perubahan kebutuhan penghuni berkaitan dengan perubahan skala dan konfigurasi bangunan.',
+x:['Variabel bentuk digunakan untuk mengidentifikasi perubahan geometri dan konfigurasi arsitektur. Souraja memiliki massa memanjang yang mengakomodasi fungsi kediaman kerajaan serta pembagian ruang hierarkis. Huntap Mamboro memiliki konfigurasi hunian keluarga yang lebih kompak, sesuai dengan kebutuhan domestik dan konteks rekonstruksi.','Berdasarkan dimensi referensi Souraja, luas persegi panjang pembatasnya sekitar 356,04 meter persegi, sedangkan luas lantai hunian Huntap tercatat sebesar 36 meter persegi. Perbandingan tersebut menghasilkan indeks perbedaan skala sekitar 0,899. Namun, kedua angka belum menggunakan definisi luas yang sepenuhnya identik. Nilai tersebut digunakan sebagai proksi perbedaan skala, bukan pengukuran definitif transformasi bentuk keseluruhan.','Perubahan orientasi juga memperlihatkan perbedaan konteks penempatan bangunan. Arah muka Souraja dan unit Huntap berbeda, sementara sumbu geometrisnya memiliki perbedaan yang lebih kecil. Orientasi, skala, dan organisasi ruang harus dibaca sebagai subvariabel terpisah. Dalam visualisasi, figur penghuni membantu menjelaskan perubahan program dan kebutuhan, tetapi hubungan sebab-akibat terhadap setiap keputusan geometris tetap harus didukung sumber. Animasi transformasi merupakan interpolasi komparatif dan tidak merepresentasikan proses sejarah langsung.'],
+take:'Geometric transformation reflects different architectural programs and contexts.',
+e:()=>INT+big([[id(H.TB),'proksi skala: 1 − 36 / 356,04'],[id(H.facingIndex),'arah muka: 157,5° / 180°'],[id(H.axisIndex),'sumbu: 22,5° / 90°']])+bars([['Souraja (pembatas)',356.04,'#A58A68','356,04 m²'],['Huntap (lantai)',36,'#8B969B','36 m²']],380,'Luas Souraja 356,04 meter persegi dan Huntap 36 meter persegi')+table(['','Souraja','Huntap'],[['Arah muka','90° (timur)','247,5° (barat-barat daya)']])+limit('Luas pembatas dan luas hunian tidak sepenuhnya sebanding. Azimut dikonversi dari kategori mata angin, bukan pengukuran lapangan. Subindeks tidak dirata-ratakan.'),
+r:['bas','fit']},
+
+{t:'Siluet: Typological Persistence',s:'Karakter tradisional yang masih dapat dikenali.',c:'Karakter tipologis dapat bertahan meskipun material, skala, dan detail bangunan berubah.',
+x:['Siluet merupakan tingkat abstraksi yang menghilangkan warna, tekstur, dan sebagian detail fisik untuk memperlihatkan profil luar bangunan. Melalui pendekatan ini, karakter tipologis Souraja dan Huntap dapat dibandingkan tanpa terlalu dipengaruhi oleh perbedaan material.','Kedua objek memperlihatkan beberapa karakter dasar yang relatif serupa, yaitu atap pelana, kemiringan atap sekitar 30 derajat, dan lantai hunian yang terangkat dari permukaan tanah. Berdasarkan ketiga indikator tersebut, pengodean tipologis menghasilkan indeks perubahan sebesar 0,000. Angka ini hanya menunjukkan bahwa tiga kategori yang dipilih masih ditemukan pada kedua objek. Angka tersebut tidak membuktikan bahwa kontur, proporsi, maupun siluet aktual kedua bangunan identik.','Perbedaan antara kontinuitas tipologis dan kontinuitas geometris menjadi penting dalam pembahasan autentisitas. Kesamaan profil visual tidak memberikan informasi yang cukup mengenai proses pengambilan keputusan maupun performa lingkungan bangunan. Oleh karena itu, visualisasi siluet menjadi salah satu lapisan analisis produk, bukan ukuran keseluruhan keaslian. Pengukuran geometris aktual memerlukan tracing gambar ortografis yang sebanding. Selama data tersebut belum tersedia, overlay harus diperlakukan sebagai simulasi konseptual dan tidak digunakan untuk menghasilkan indeks pengukuran aktual.'],
+take:'A recognizable silhouette is not proof of complete vernacular continuity.',
+e:()=>INT+big([[id(H.TS),'T_S tipologis · cakupan 3 dari 6'],['N/D','T_S geometris aktual']])+table(['Kode','Souraja','Huntap','d'],[['S1 Atap','Pelana','Pelana','0'],['S2 Sudut','±30°','30°','0'],['S3 Panggung','Terangkat','Terangkat','0'],['S4 Rasio atap','N/D','N/D','N/D'],['S5 Rasio kolong','N/D','N/D','N/D'],['S6 Kontur aktual','N/D','N/D','N/D']])+'<p class="src">Metode yang diusulkan: T_S geometris = 1 − A(S₀∩S₁) / A(S₀∪S₁), dari tracing tampak ortografis searah.</p>'+SIM+limit('Overlay di sini memakai model konseptual, bukan tracing gambar terukur.'),
+r:['bas','fit']},
+
+{t:'Climate: Living With the Environment',s:'Transformasi mekanisme adaptasi iklim.',c:'Kontinuitas bentuk tidak selalu menghasilkan kontinuitas mekanisme adaptasi iklim.',
+x:['Adaptasi iklim merupakan salah satu prinsip penting dalam pembentukan arsitektur Nusantara. Souraja dan Huntap Mamboro sama-sama menggunakan konfigurasi rumah panggung, atap pelana, dan bukaan untuk mendukung hubungan bangunan dengan lingkungan. Akan tetapi, kesamaan bentuk tersebut tidak selalu disertai kesamaan mekanisme pengendalian panas dan pergerakan udara.','Souraja memiliki ruang atap yang dipisahkan dari ruang hunian melalui plafon atau lantai loteng, sedangkan unit Huntap yang diteliti tidak memiliki plafon. Perbedaan material penutup atap dan konfigurasi ventilasi juga memengaruhi mekanisme pengendalian kondisi termal. Fitriaty et al. (2024) mencatat temperatur interior maksimum sebesar 34,6°C, melebihi batas atas kenyamanan yang digunakan dalam penelitian tersebut sebesar 29,06°C.','Temuan ini memperlihatkan bahwa mempertahankan bentuk vernakular belum tentu cukup untuk memenuhi kebutuhan kenyamanan penghuni. Dalam perspektif proses, kondisi tersebut menimbulkan pertanyaan mengenai bagaimana kebutuhan termal dipertimbangkan ketika keputusan desain, material, dan pembiayaan dibuat. Namun, penelitian belum memiliki bukti yang cukup untuk menentukan pihak yang memutuskan penghilangan plafon. Perbandingan performa termal kedua bangunan juga dibatasi oleh perbedaan metode studi, sehingga tidak dapat digunakan untuk menyatakan Souraja pasti lebih nyaman daripada Huntap.'],
+take:'Vernacular form and environmental performance must be evaluated separately.',
+e:()=>DOC+big([['34,6°C','maksimum interior Huntap'],['29,06°C','batas atas nyaman'],['+5,54°C','selisih']])+bars([['Batas nyaman',29.06,'#568C72','29,06°C'],['Maks. Huntap',34.6,'#D7A451','34,6°C']],38,'Suhu maksimum interior Huntap 34,6 derajat, melebihi batas 29,06 derajat')+'<p class="src">Kecepatan udara interior Huntap: 0,142–1,564 m/s.</p>'+SIM+limit('Panah matahari, udara, dan panas hanya ilustrasi mekanisme, bukan simulasi termal. Studi Souraja memakai simulasi, studi Huntap memakai pengukuran lapangan, sehingga suhu tidak dibandingkan langsung.'),
+r:['bas','fit']},
+
+{t:'Structure: Building Knowledge',s:'Transformasi teknologi dan transfer pengetahuan.',c:'Teknologi dapat berubah, sementara praktik membangun berlanjut melalui transfer pengetahuan.',
+x:['Transformasi struktur Souraja dan Huntap Mamboro memperlihatkan perubahan dari sistem pertukangan kayu menuju konstruksi hibrida yang memanfaatkan teknologi beton pracetak RISHA. Meskipun sistem struktur utama berubah, sejumlah komponen kayu masih digunakan pada lantai, dinding, dan bagian atap Huntap.','Dalam perspektif Processual Authenticity, perubahan teknologi tidak hanya dianalisis melalui produk konstruksi, tetapi juga melalui proses penyebaran pengetahuan. Dokumentasi World Habitat mencatat bahwa 21 penyintas memperoleh sertifikasi dalam kegiatan produksi dan perakitan komponen konstruksi. Kegiatan pembangunan juga melibatkan tenaga kerja tambahan. Hal tersebut memperlihatkan adanya kesempatan masyarakat mempelajari dan menggunakan teknologi yang berbeda dari teknik konstruksi tradisional.','Namun, keterlibatan masyarakat sebagai tenaga konstruksi tidak otomatis membuktikan bahwa mereka memiliki otoritas penuh terhadap pemilihan sistem RISHA. Penelitian harus membedakan kemampuan melaksanakan pekerjaan, memperoleh pengetahuan, memberikan masukan, dan menentukan keputusan teknis. Dengan demikian, transfer pengetahuan menjadi bukti penting mengenai proses pembentukan arsitektur, sementara tingkat kendali teknis masyarakat tetap memerlukan verifikasi tambahan. Model struktur yang ditampilkan merupakan skema analitis dan tidak dimaksudkan sebagai rekonstruksi detail sambungan atau pembuktian kapasitas seismik kedua bangunan.'],
+take:'Learning a technology is different from having authority to choose it.',
+e:()=>DOC+big([['21','penyintas (laki-laki) tersertifikasi'],['30','tenaga laki-laki tambahan'],['5','tenaga perempuan tambahan']])+table(['Elemen','Souraja','Huntap panggung'],[['Struktur utama','Rangka kayu','Beton pracetak RISHA'],['Selubung dan lantai','Papan kayu','Papan kayu'],['Proses','Pertukangan tradisional','Perakitan modular dan pertukangan']])+limit('Detail sambungan dan kapasitas struktur tidak diukur. Otoritas memilih RISHA belum terverifikasi.'),
+r:['bas','fit','wh','ark21']},
+
+{t:'Meaning: Architecture and Everyday Life',s:'Transformasi makna, pengguna, dan aktivitas ruang.',c:'Makna arsitektur berubah mengikuti kebutuhan, aktivitas, dan konteks kehidupan penghuninya.',
+x:['Makna arsitektur terbentuk melalui hubungan antara ruang, pengguna, aktivitas, dan konteks kebudayaan. Pada Souraja, konfigurasi ruang, skala bangunan, dan karakter visual berkaitan dengan kehidupan kerajaan Kaili. Pembagian ruang dapat dibaca melalui kebutuhan penerimaan tamu, kegiatan keluarga, kegiatan pemerintahan, dan aktivitas adat.','Huntap Mamboro dibentuk dalam konteks kehidupan masyarakat penyintas yang membutuhkan hunian tetap serta pemulihan aktivitas sehari-hari. Organisasi ruang menjadi lebih kompak dan berorientasi pada kebutuhan keluarga. Ruang bawah pada tipe panggung juga memiliki potensi penggunaan multifungsi sesuai kebutuhan penghuninya.','Perubahan makna tersebut tidak dapat dijelaskan hanya sebagai hilangnya identitas tradisional. Menyalin hierarki ruang kerajaan ke dalam hunian keluarga kontemporer belum tentu menghasilkan lingkungan yang relevan bagi masyarakat. Oleh karena itu, penelitian meninjau kesesuaian ruang terhadap konteks kehidupan sebagai bagian dari pembacaan vernakular. Figur manusia digunakan untuk memperlihatkan hubungan antara pengguna dan fungsi ruang, bukan untuk merekonstruksi kehidupan historis secara pasti. Penelitian juga tidak mengasumsikan kesamaan identitas etnis seluruh penghuni kedua objek. Kesamaan wilayah perlu dibedakan dari kontinuitas budaya yang telah dibuktikan melalui dokumentasi.'],
+take:'Vernacular meaning develops through the lives of its users.',
+e:()=>DOC+table(['Ruang Souraja','Fungsi'],[['Gandaria','Serambi / transisi'],['Lonta Karavana dan Lonta Tatangana','Penerimaan atau musyawarah'],['Lonta Rarana','Kegiatan keluarga']])+SIM+limit('Batas, ukuran, dan posisi zona (termasuk ruang privat dan seluruh denah Huntap) bersifat konseptual, bukan denah terukur.'),
+r:['palu','zub','wh']},
+
+{t:'Process: Community Agency',s:'Mengukur otoritas masyarakat dalam pembentukan arsitektur.',c:'Keaslian proses dapat ditinjau melalui otoritas masyarakat dalam menentukan pembentukan hunian.',
+x:['Community Agency digunakan untuk menilai kemampuan masyarakat memengaruhi keputusan dalam pembentukan lingkungan bermukim. Penelitian membedakan lima domain keputusan, yaitu lokasi, tata ruang, tipologi hunian, teknologi konstruksi, dan sumber daya ekonomi. Setiap domain dianalisis menggunakan skala otoritas ordinal yang dikembangkan dari pemikiran Turner dan Arnstein.','Dokumentasi Huntap Mamboro menunjukkan bahwa masyarakat terlibat dalam pengusulan lokasi alternatif, perencanaan permukiman, dan pemilihan tipe hunian. Ketiga domain tersebut memperoleh skor eksploratif masing-masing sebesar 3, 3, dan 4 dari maksimum 4. Skor tertinggi pada pemilihan tipologi hanya berlaku pada keputusan di antara alternatif yang tersedia, bukan kebebasan merancang seluruh hunian. Sementara itu, otoritas terhadap pemilihan teknologi dan pengelolaan ekonomi belum dapat ditentukan secara memadai.','Hasil pengodean menghasilkan Community Agency Index sebesar 0,833 dengan cakupan tiga dari lima domain. Indeks tersebut bukan persentase autentisitas dan belum merupakan instrumen yang tervalidasi. Data Souraja juga belum cukup untuk menghitung indeks historis. Oleh sebab itu, analisis menunjukkan profil otoritas yang terdokumentasi pada Huntap, tanpa menyimpulkan besarnya peningkatan partisipasi dari Souraja menuju Huntap.'],
+take:'Agency is measured through decision-making authority, not merely participation.',
+e:()=>INT+table(['Domain','Souraja','Huntap'],[['P1 Locational','N/D','3/4'],['P2 Spatial','N/D','3/4'],['P3 Design','N/D','4/4'],['P4 Technical','N/D','N/D'],['P5 Economic','N/D','N/D']])+big([[id(H.CAI),'CAI = (3+3+4)/(4×3)'],['60%','cakupan domain'],['0,50–0,90','rentang sensitivitas']])+'<p class="src">Skala: 0 kontrol eksternal · 1 informasi · 2 konsultasi · 3 keputusan bersama · 4 kontrol penghuni pada domain.</p>'+limit('CAI bukan persentase autentisitas dan belum tervalidasi. P memakai data seluruh permukiman Mamboro (termasuk tipe tapak), sedangkan W–B–S hanya menilai satu tipe panggung.'),
+r:['arn','tur','wh','mplus']},
+
+{t:'You Are the Community',s:'Simulasi pengambilan keputusan masyarakat.',c:'Keputusan penghuni dapat mempertahankan atau mengubah bentuk arsitektur tradisional.',
+x:['Simulasi ini memperlihatkan bagaimana kebutuhan keluarga dapat berhubungan dengan pemilihan bentuk hunian. Dalam proses rekonstruksi Huntap Mamboro, masyarakat diberikan alternatif rumah panggung dan rumah tapak. Kedua alternatif menawarkan konfigurasi ruang dan karakter akses yang berbeda, sehingga keputusan penghuni tidak selalu menghasilkan pilihan bentuk yang sama.','Rumah panggung mempertahankan konfigurasi lantai terangkat dan menyediakan ruang bawah multifungsi. Namun, akses menuju lantai hunian memerlukan tangga. Rumah tapak menyediakan akses yang lebih langsung dan dapat menjadi pertimbangan penting bagi keluarga dengan anggota lanjut usia. Dokumentasi proyek juga mencatat perbedaan biaya pembangunan kedua tipe, meskipun belum tersedia bukti yang cukup bahwa biaya menjadi penyebab utama distribusi pilihan penghuni.','Melalui simulasi ini, pengguna diajak memahami arsitektur dari perspektif masyarakat sebagai pengambil keputusan. Skenario yang tersedia merupakan alat pembelajaran konseptual, bukan rekonstruksi preferensi setiap keluarga Mamboro. Pengguna tidak diarahkan untuk menentukan rumah yang paling autentik. Sebaliknya, simulasi memperlihatkan bahwa kebutuhan yang berbeda dapat menghasilkan produk arsitektur yang berbeda melalui mekanisme pemilihan yang sama. Hubungan antara proses dan produk menjadi inti pembahasan Processual Authenticity.'],
+take:'Different needs can produce different architectural choices.',
+e:()=>DOC+table(['Aspek','Rumah panggung','Rumah tapak'],[['Akses','Memerlukan tangga panggung','Lebih langsung'],['Ruang bawah','Tersedia','Tidak memiliki kolong panggung'],['Karakter tipologi panggung','Dipertahankan','Berubah'],['Biaya unit','Rp60 juta','Rp50 juta'],['Pendanaan unit','AirAsia Foundation','Pemkot Palu (24) dan PUPR (5)']])+SIM+limit('Skenario bersifat ilustratif. Biaya dan pendanaan berbeda antartipe; sumber tidak menjelaskan apakah hal itu memengaruhi pilihan. Tidak ada skor kenyamanan, keamanan, atau kecocokan.'),
+r:['wh','ark21']},
+
+{t:'The Paradox of Vernacular Choice',s:'Produk berbeda melalui proses partisipatif yang sama.',c:'Mayoritas masyarakat memilih rumah tapak meskipun rumah panggung tersedia sebagai alternatif.',
+x:['Dokumentasi World Habitat memperlihatkan bahwa dari 39 keluarga yang menentukan pilihan tipologi hunian, sebanyak 10 keluarga memilih rumah panggung, sedangkan 29 keluarga memilih rumah tapak. Dengan demikian, 25,64 persen keluarga memilih konfigurasi panggung dan 74,36 persen memilih rumah tapak. Pertimbangan aksesibilitas bagi anggota keluarga lanjut usia merupakan salah satu alasan yang terdokumentasi dalam proses pemilihan tersebut.','Temuan ini menjadi dasar proposisi The Paradox of Vernacular Choice. Apabila keberlanjutan vernakular hanya dinilai melalui kontinuitas bentuk, perubahan menuju rumah tapak dapat dibaca sebagai berkurangnya keberlanjutan tipologi panggung. Akan tetapi, apabila proses pembentukan arsitektur juga diperhatikan, keputusan tersebut dapat dipahami sebagai bagian dari kemampuan masyarakat menyesuaikan hunian dengan kebutuhan kehidupannya.','Paradoks ini tidak menunjukkan bahwa rumah tapak lebih autentik daripada rumah panggung. Temuan tersebut juga tidak membuktikan hubungan statistik antara tingkat partisipasi dan kontinuitas bentuk. Penelitian memperlihatkan bahwa kedua fenomena dapat dianalisis secara independen: masyarakat memiliki pilihan dalam proses pembentukan hunian, sementara produk yang dihasilkan tidak selalu mempertahankan konfigurasi tradisional. Angka 39 merujuk pada pilihan keluarga, bukan jumlah bangunan selesai yang tercatat dalam dokumentasi proyek.'],
+take:'Different Products, Shared Process.',
+e:()=>DOC+big([['39','pilihan keluarga'],['10','panggung · 25,64%'],['29','tapak · 74,36%']])+bars([['Panggung',10,'#286B62','10 (25,64%)'],['Tapak',29,'#BE7954','29 (74,36%)']],36,'10 keluarga memilih panggung, 29 memilih tapak')+'<p class="src">Rasio tapak : panggung = 2,9 : 1. Rumah panggung terinspirasi gambar rumah idaman para penyintas.</p>'+limit('Proyek mencatat 38 rumah selesai untuk 156 orang, sedangkan pilihan desain berjumlah 39. Pendanaan berbeda antartipe (panggung: AirAsia Foundation; tapak: Pemkot Palu 24 unit dan PUPR 5 unit). Susunan rumah adalah diagram, bukan site plan.'),
+r:['wh','ark21']},
+
+{t:'Authenticity Through Transformation',s:'Sintesis Wujud, Bentuk, Siluet, dan Proses.',c:'Keberlanjutan tradisi dapat melibatkan kemampuan masyarakat untuk menentukan perubahan arsitektur.',
+x:['Studi komparatif Souraja dan Huntap Mandiri Mamboro menunjukkan bahwa transformasi arsitektur dapat dianalisis melalui perubahan produk fisik dan proses pembentukannya. Analisis Wujud memperlihatkan perubahan sebagian material dan elemen, analisis Bentuk menunjukkan perbedaan skala serta konfigurasi, sedangkan analisis Siluet mengidentifikasi kontinuitas beberapa karakter tipologis rumah panggung.','Variabel Proses memperluas pembahasan menuju otoritas masyarakat dalam menentukan arsitektur. Dokumentasi Mamboro menunjukkan keterlibatan penghuni dalam beberapa domain keputusan, terutama pemilihan lokasi, perencanaan permukiman, dan pemilihan tipologi. Meskipun rumah panggung tersedia, mayoritas keluarga memilih rumah tapak. Hal tersebut menunjukkan bahwa proses partisipatif dapat menghasilkan produk yang tidak selalu mempertahankan konfigurasi tradisional.','Berdasarkan temuan tersebut, penelitian mengusulkan bahwa Processual Authenticity dapat dipahami melalui kemampuan masyarakat untuk mempertahankan perannya dalam pembentukan dan adaptasi lingkungan bermukim. Keberlanjutan proses tidak menggantikan pentingnya performa iklim, kualitas konstruksi, maupun nilai budaya. Keterbatasan data historis Souraja juga menghalangi pengukuran perubahan otoritas secara langsung. Oleh karena itu, kesimpulan penelitian bersifat eksploratif: keaslian vernakular dapat ditinjau melalui hubungan antara produk arsitektur, konteks kehidupan, dan proses keputusan yang memungkinkan arsitektur terus berkembang.'],
+take:'AUTHENTICITY THROUGH THE ABILITY TO TRANSFORM',
+e:()=>INT+FINAL_TABLE()+'<p><b>“Keaslian arsitektur vernakular tidak hanya terletak pada mempertahankan bentuknya, tetapi juga dapat terletak pada kemampuan masyarakat untuk menentukan bagaimana arsitektur tersebut berkembang.”</b></p><p class="src">Proposisi konseptual penelitian kelompok, bukan kutipan dari literatur.</p>'+limit('Indeks bersifat eksploratif, tidak dijumlahkan atau dirata-ratakan, dan bukan peringkat autentisitas atau hubungan kausal.'),
+r:['kel','bas','fit','wh','arn','tur']}
+];
+function FINAL_TABLE(){return table(['Variabel','Hasil','Interpretasi'],[['W',id(H.TW),'Perubahan lima indikator wujud'],['B — skala',id(H.TB),'Proksi perbedaan skala'],['S — tipologis',id(H.TS),'Tiga karakter bertahan'],['S — geometris','N/D','Belum dilakukan tracing aktual'],['P — Huntap',id(H.CAI),'Otoritas pada domain terdokumentasi'],['P — Souraja','N/D','Data historis terbatas'],['ΔP','N/D','Perubahan otoritas belum terukur']])}
+
+/* ===== Engine: satu renderer, kamera ortografis, tween, label ===== */
+const $=s=>document.querySelector(s);
+const C={bg:0xF5F4EF,ink:0x242424,timber:0xA58A68,timberD:0x7d654a,huntap:0x8B969B,community:0x286B62,arkom:0x5488A4,gov:0x77818B,royal:0xB69A58,craft:0xAA8158,cont:0x568C72,trans:0xBE7954,unknown:0xB4B4AF,air:0x538FAE,sun:0xD7A451,white:0xeeece6,skin:0xd9c4ab,zinc:0xa9b2b6,roofS:0x6f5a45};
+const hex=c=>'#'+c.toString(16).padStart(6,'0');
+let reduced=false; try{reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+
+let renderer=null,scene=null,camera=null,world=null,GL_OK=false;
+const geoCache={};
+function boxGeo(){return geoCache.box||(geoCache.box=shared(new THREE.BoxGeometry(1,1,1)))}
+function boxEdge(){return geoCache.edge||(geoCache.edge=shared(new THREE.EdgesGeometry(boxGeo())))}
+function shared(g){g.userData.shared=true;return g}
+function mat(color,o={}){return new THREE.MeshLambertMaterial(Object.assign({color},o))}
+function edgeMat(op=.38){return new THREE.LineBasicMaterial({color:C.ink,transparent:true,opacity:op})}
+function box(parent,w,h,d,x,y,z,m,edge=true){const me=new THREE.Mesh(boxGeo(),m);me.scale.set(w,h,d);me.position.set(x,y,z);me.castShadow=me.receiveShadow=true;parent.add(me);if(edge){const l=new THREE.LineSegments(boxEdge(),edgeMat());me.add(l)}return me}
+function cyl(parent,rt,rb,h,x,y,z,m,seg=10){const me=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);me.position.set(x,y,z);me.castShadow=true;parent.add(me);return me}
+function sph(parent,r,x,y,z,m){const me=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),m);me.position.set(x,y,z);me.castShadow=true;parent.add(me);return me}
+function grp(parent,x=0,y=0,z=0){const g=new THREE.Group();g.position.set(x,y,z);if(parent)parent.add(g);return g}
+function poly(parent,pts,depth,z,m,edge=true){const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:false});const me=new THREE.Mesh(g,m);me.position.z=z;me.castShadow=me.receiveShadow=true;parent.add(me);if(edge)me.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),edgeMat()));return me}
+
+function initGL(){
+  if(typeof THREE==='undefined')return 'Library Three.js tidak berhasil dimuat (periksa koneksi internet atau pemblokir skrip).';
+  try{renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true})}catch(e){return 'WebGL tidak tersedia pada peramban ini.'}
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.localClippingEnabled=true;
+  scene=new THREE.Scene();
+  camera=new THREE.OrthographicCamera(-10,10,10,-10,-500,1000);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xcfc8b8,.72));
+  const d=new THREE.DirectionalLight(0xfff4e2,.55);d.position.set(30,55,28);d.castShadow=true;d.shadow.mapSize.set(2048,2048);
+  Object.assign(d.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:1,far:180});d.shadow.bias=-.0004;d.shadow.normalBias=.03;scene.add(d);
+  GL_OK=true;return null;
+}
+
+/* --- Tween dengan pause --- */
+const Anim={list:[],paused:false,
+  to(dur,fn,delay=0,done){if(reduced){dur=0;delay=0}this.list.push({t:-delay,dur,fn,done})},
+  after(delay,fn){this.to(0,()=>{},delay,fn)},
+  step(dt){if(this.paused)return;const now=this.list;this.list=[];const keep=[];for(const a of now){a.t+=dt;if(a.t<0){keep.push(a);continue}const k=a.dur?Math.min(1,a.t/a.dur):1;a.fn(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);if(k<1)keep.push(a);else if(a.done)a.done()}this.list=keep.concat(this.list)},
+  clear(){this.list=[];this.paused=false},
+  get busy(){return this.list.length>0}
+};
+function move(obj,to,dur=1,delay=0,done){let from=null;Anim.to(dur,k=>{if(!from)from=obj.position.clone();obj.position.set(from.x+(to[0]-from.x)*k,from.y+(to[1]-from.y)*k,from.z+(to[2]-from.z)*k)},delay,done)}
+function walk(p,x,z,dur=1.6,delay=0,done){let from=null;Anim.to(dur,k=>{if(!from){from=p.position.clone();const dx=x-from.x,dz=z-from.z;if(dx||dz)p.rotation.y=Math.atan2(dx,dz)}p.position.x=from.x+(x-from.x)*k;p.position.z=from.z+(z-from.z)*k;const s=k<1?Math.sin(k*dur*9)*.5:0;if(p.userData.legs){p.userData.legs[0].rotation.x=s;p.userData.legs[1].rotation.x=-s}},delay,()=>{p.rotation.y=p.userData.face||0;if(done)done()})}
+
+/* --- Kamera: preset + auto-fit agar objek tidak terpotong --- */
+const VIEWS={axon:[38,30],front:[0,0],side:[90,0],section:[18,14],high:[28,42],top:[0,89.9]};
+const cam={az:38,el:30,cx:0,cy:0,cz:0,h:20,ox:0,oy:0};
+let camTarget=null,fitState={box:null,view:'axon',pad:{t:96,b:44,l:34,r:34}};
+function frame(box3,view,pad){
+  if(!GL_OK)return;
+  if(box3)fitState.box=box3;if(view)fitState.view=view;if(pad)fitState.pad=Object.assign({t:96,b:44,l:34,r:34},pad);
+  const v=typeof fitState.view==='string'?VIEWS[fitState.view]:fitState.view;
+  const W=$('#stage').clientWidth||800,Hh=$('#stage').clientHeight||500,p=fitState.pad,b=fitState.box;
+  const az=v[0]*Math.PI/180,el=v[1]*Math.PI/180;
+  const dir=new THREE.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));
+  const right=new THREE.Vector3(Math.cos(az),0,-Math.sin(az)),up=new THREE.Vector3().crossVectors(dir,right);
+  const c=b.getCenter(new THREE.Vector3());let mx=1e9,Mx=-1e9,my=1e9,My=-1e9;
+  for(let i=0;i<8;i++){const q=new THREE.Vector3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).sub(c);const x=q.dot(right),y=q.dot(up);mx=Math.min(mx,x);Mx=Math.max(Mx,x);my=Math.min(my,y);My=Math.max(My,y)}
+  const aw=Math.max(80,W-p.l-p.r),ah=Math.max(80,Hh-p.t-p.b);
+  const upp=Math.max((Mx-mx)/aw,(My-my)/ah)*1.03;
+  const center=c.clone().addScaledVector(right,(mx+Mx)/2).addScaledVector(up,(my+My)/2);
+  camTarget={az:v[0],el:v[1],cx:center.x,cy:center.y,cz:center.z,h:upp*Hh,ox:(p.r-p.l)/2*upp,oy:(p.t-p.b)/2*upp};
+  const from=Object.assign({},cam),to=camTarget;
+  if(reduced){Object.assign(cam,to);camTarget=null;return}
+  let t0=performance.now();camTarget={from,to,t0};
+}
+function applyCamera(){
+  if(camTarget&&camTarget.to){const k=Math.min(1,(performance.now()-camTarget.t0)/900),e=1-Math.pow(1-k,3);for(const key in camTarget.to)cam[key]=camTarget.from[key]+(camTarget.to[key]-camTarget.from[key])*e;if(k>=1)camTarget=null}
+  const W=$('#stage').clientWidth||800,Hh=$('#stage').clientHeight||500;
+  const az=cam.az*Math.PI/180,el=cam.el*Math.PI/180;
+  const dir=new THREE.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));
+  const right=new THREE.Vector3(Math.cos(az),0,-Math.sin(az)),up=new THREE.Vector3().crossVectors(dir,right);
+  const c=new THREE.Vector3(cam.cx,cam.cy,cam.cz).addScaledVector(right,cam.ox).addScaledVector(up,cam.oy);
+  camera.position.copy(c).addScaledVector(dir,200);camera.up.copy(up);camera.lookAt(c);
+  const hh=cam.h/2,hw=hh*W/Hh;camera.left=-hw;camera.right=hw;camera.top=hh;camera.bottom=-hh;camera.updateProjectionMatrix();
+}
+const B3=(x0,y0,z0,x1,y1,z1)=>new THREE.Box3(new THREE.Vector3(x0,y0,z0),new THREE.Vector3(x1,y1,z1));
+
+/* --- Label anotasi dengan penghindaran tumpang tindih --- */
+let LABELS=[],annoOn=true;
+function addLabel(text,anchor,info,color){
+  const el=document.createElement('button');el.type='button';
+  el.innerHTML=(color!=null?'<i style="background:'+hex(color)+'"></i>':'')+'<span></span>';el.lastChild.textContent=text;
+  if(info)el.onclick=()=>showCard(Object.assign({title:text},info));else{el.className='plain';el.tabIndex=-1}
+  $('#labels').appendChild(el);
+  const l={el,anchor,visible:true,w:0,h:0,set(t){el.lastChild.textContent=t;l.w=0}};LABELS.push(l);return l;
+}
+function clearLabels(){LABELS=[];$('#labels').innerHTML='';$('#leaders').innerHTML=''}
+const _v=()=>new THREE.Vector3();
+function layoutLabels(){
+  if(!GL_OK)return;
+  const st=$('#stage').getBoundingClientRect(),W=st.width,Hh=st.height;
+  const taken=[];
+  for(const id of ['#headline h1','#headline p','#headline .num','#badge','#card','#legend']){const e=$(id);if(!e||e.hidden)continue;const r=e.getBoundingClientRect();if(r.width&&r.height)taken.push([r.left-st.left,r.top-st.top,r.right-st.left,r.bottom-st.top])}
+  let lines='';
+  for(const l of LABELS){
+    let show=annoOn&&l.visible;let p;
+    if(show){p=typeof l.anchor==='function'?l.anchor():l.anchor;const o=p.isObject3D?p.getWorldPosition(_v()):p.clone();p=o.project(camera);}
+    if(!show){l.el.style.display='none';continue}
+    l.el.style.display='';
+    if(!l.w){l.w=l.el.offsetWidth;l.h=l.el.offsetHeight}
+    const ax=(p.x+1)/2*W,ay=(1-p.y)/2*Hh,w=l.w,h=l.h;
+    let best=null;
+    search:for(let r=26;r<=170;r+=24){
+      for(const [dx,dy] of [[0,-1],[.8,-.7],[-.8,-.7],[1,0],[-1,0],[.8,.7],[-.8,.7],[0,1]]){
+        let x=ax+dx*r-(dx>0?0:dx<0?w:w/2),y=ay+dy*r-h/2;
+        x=Math.max(4,Math.min(W-w-4,x));y=Math.max(4,Math.min(Hh-h-4,y));
+        if(!taken.some(t=>x<t[2]+3&&x+w>t[0]-3&&y<t[3]+3&&y+h>t[1]-3)){best=[x,y];break search}
+      }
+    }
+    if(!best){l.el.style.display='none';continue}
+    const [x,y]=best;taken.push([x,y,x+w,y+h]);
+    l.el.style.transform='translate('+x.toFixed(0)+'px,'+y.toFixed(0)+'px)';
+    const ex=Math.max(x,Math.min(x+w,ax)),ey=Math.max(y,Math.min(y+h,ay));
+    lines+='<line x1="'+ax.toFixed(1)+'" y1="'+ay.toFixed(1)+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="#242424" stroke-width=".8"/><circle cx="'+ax.toFixed(1)+'" cy="'+ay.toFixed(1)+'" r="2.6" fill="#242424"/>';
+  }
+  $('#leaders').innerHTML=lines;
+}
+function showCard(i){
+  const c=$('#card');
+  const rows=[['Status fisik',i.status],['Interpretasi proses',i.process],['Hubungan aktor',i.actor],['Status bukti',i.evidence],['Sumber',i.source]].filter(r=>r[1]);
+  c.innerHTML='<button class="x" aria-label="Tutup detail">✕</button><h4>'+i.title+'</h4>'+(i.desc?'<div>'+i.desc+'</div>':'')+'<dl>'+rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl>';
+  c.hidden=false;c.querySelector('.x').onclick=()=>{c.hidden=true};
+}
+
+/* --- Garis hubungan: solid / dashed / dotted, tebal seragam --- */
+function link(parent,a,b,type,color,lift=1.2,r=.07){
+  const g=grp(parent),A=new THREE.Vector3(...a),Bv=new THREE.Vector3(...b),M=A.clone().add(Bv).multiplyScalar(.5);M.y+=lift;
+  const curve=new THREE.QuadraticBezierCurve3(A,M,Bv),len=curve.getLength(),m=new THREE.MeshBasicMaterial({color});
+  if(type==='solid')g.add(new THREE.Mesh(new THREE.TubeGeometry(curve,40,r,6),m));
+  else{const step=type==='dashed'?r*11:r*5,n=Math.max(2,Math.floor(len/step));for(let i=0;i<=n;i++){const t=i/n,p=curve.getPointAt(t);if(type==='dotted'){const s=sph(g,r*1.25,p.x,p.y,p.z,m);s.castShadow=false}else{const tan=curve.getTangentAt(t);const s=cyl(g,r,r,step*.55,p.x,p.y,p.z,m,6);s.castShadow=false;s.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),tan)}}}
+  g.userData.mid=curve.getPoint(.5);return g;
+}
+function arrow(parent,from,to,color,r=.12){const g=grp(parent),a=new THREE.Vector3(...from),b=new THREE.Vector3(...to),d=b.clone().sub(a),len=d.length(),m=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.92});d.normalize();const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d);const s=cyl(g,r*.45,r*.45,len-r*3,0,0,0,m,6);s.position.copy(a).addScaledVector(d,(len-r*3)/2);s.quaternion.copy(q);s.castShadow=false;const h=cyl(g,0,r*1.5,r*3,0,0,0,m,10);h.position.copy(b).addScaledVector(d,-r*1.5);h.quaternion.copy(q);h.castShadow=false;return g}
+function dimLine(parent,a,b,tick){const g=grp(parent),m=new THREE.LineBasicMaterial({color:C.ink});const A=new THREE.Vector3(...a),Bv=new THREE.Vector3(...b),t=new THREE.Vector3(...tick);for(const pts of [[A,Bv],[A.clone().sub(t),A.clone().add(t)],[Bv.clone().sub(t),Bv.clone().add(t)]])g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),m));g.userData.mid=A.clone().add(Bv).multiplyScalar(.5);return g}
+
+function disposeWorld(){
+  if(!world)return;
+  world.traverse(o=>{if(o.geometry&&!o.geometry.userData.shared)o.geometry.dispose();if(o.material&&!o.material.userData.shared)[].concat(o.material).forEach(m=>m.dispose());if(o.isInstancedMesh)o.dispose()});
+  scene.remove(world);world=null;
+}
+
+/* ===== Pustaka model: bangunan (komponen terpisah) dan figur aktor ===== */
+const PARTS=['ground','foundation','columns','beams','floorStruct','floorFinish','walls','windows','doors','partitions','roofStruct','roofCover','ceiling','atticVent','stairs','veranda','ornament'];
+
+function newBuilding(parent,kind,x,z){
+  const g=grp(parent,x,0,z);const parts={},mats={};
+  PARTS.forEach(k=>{parts[k]=grp(g);parts[k].name=k});
+  const M=(part,color,o)=>{const m=mat(color,o);(mats[part]||(mats[part]=[])).push(m);m.userData.base=color;return m};
+  const b={g,kind,parts,mats,M,
+    tint(keys,color){keys.forEach(k=>(mats[k]||[]).forEach(m=>m.color.setHex(color)))},
+    restore(keys=PARTS){keys.forEach(k=>(mats[k]||[]).forEach(m=>{m.color.setHex(m.userData.base);m.opacity=1;m.transparent=false;m.needsUpdate=true}))},
+    fade(keys,op){keys.forEach(k=>{(mats[k]||[]).forEach(m=>{m.transparent=op<1;m.opacity=op;m.depthWrite=op>.6;m.needsUpdate=true});parts[k].traverse(o=>{if(o.isLineSegments){o.material.opacity=.38*op}})})},
+    show(keys,v){keys.forEach(k=>parts[k].visible=v)},
+    only(keys){PARTS.forEach(k=>parts[k].visible=keys.includes(k))},
+    explode(on,amount=1,dur=1.2){const off={roofCover:[0,5.2],roofStruct:[0,3.6],atticVent:[0,3.6],ornament:[0,5.2],ceiling:[0,2.4],walls:[0,1.2],windows:[0,1.2],doors:[0,1.2],partitions:[0,1.2],floorFinish:[0,.55],floorStruct:[0,.25]};PARTS.forEach(k=>{const o=off[k];if(o)move(parts[k],[0,on?o[1]*amount:0,0],dur)})},
+    clip(plane){Object.values(mats).flat().forEach(m=>{m.clippingPlanes=plane?[plane]:null;m.side=plane?THREE.DoubleSide:THREE.FrontSide;m.needsUpdate=true});g.traverse(o=>{if(o.isLineSegments){o.material.clippingPlanes=plane?[plane]:null}})},
+    point(x,y,z){return new THREE.Vector3(g.position.x+x*g.scale.x,g.position.y+y*g.scale.y,g.position.z+z*g.scale.z)}
+  };
+  return b;
+}
+
+/* Atap pelana, bubungan searah sumbu Z, kemiringan 30° */
+function gableRoof(b,W,D,eaveY,over,coverColor,corrugated){
+  const t=Math.tan(Math.PI/6),half=W/2+over,rise=(W/2)*t,L=D+over*2;
+  const ang=Math.PI/6,slope=half/Math.cos(ang);
+  const cm=b.M('roofCover',coverColor),sm=b.M('roofStruct',b.kind==='souraja'?C.timberD:C.timber);
+  for(const s of [-1,1]){
+    const pl=grp(b.parts.roofCover,s*half/2,eaveY+rise-half/2*t+.12,0);pl.rotation.z=-s*ang;
+    box(pl,slope,.08,L,0,0,0,cm);
+    const n=corrugated?Math.floor(L/.38):Math.floor(slope/.55);
+    for(let i=1;i<n;i++){ if(corrugated)box(pl,slope,.05,.08,0,.06,-L/2+i*L/n,cm,false); else box(pl,.05,.04,L,-slope/2+i*slope/n,.055,0,cm,false) }
+  }
+  box(b.parts.roofCover,.24,.16,L,0,eaveY+rise+.17,0,cm);
+  const n=Math.max(2,Math.round(D/2.6));
+  for(let i=0;i<=n;i++){const z=-D/2+i*D/n;
+    box(b.parts.roofStruct,W,.14,.14,0,eaveY,z,sm);box(b.parts.roofStruct,.12,rise,.12,0,eaveY+rise/2,z,sm);
+    for(const s of [-1,1]){const r=box(b.parts.roofStruct,(W/2)/Math.cos(ang),.13,.13,s*W/4,eaveY+rise/2,z,sm);r.rotation.z=-s*ang}
+  }
+  box(b.parts.roofStruct,.14,.14,D,0,eaveY+rise,0,sm);
+  return rise;
+}
+function gableEnds(b,W,eaveY,rise,z0,z1,part,color){
+  const m=b.M(part,color);
+  for(const z of [z0,z1-.08])poly(b.parts[part],[[-W/2,eaveY],[W/2,eaveY],[0,eaveY+rise]],.08,z,m);
+}
+function windowAt(b,x,y,z,axis,w=.9,h=1.15){
+  const f=b.M('windows',0x5b4a3a),p=b.M('windows',0x3d4a4e);
+  const g=b.parts.windows;
+  if(axis==='x'){box(g,.1,h,w,x,y,z,p);box(g,.13,.07,w+.14,x,y+h/2,z,f,false);box(g,.13,.07,w+.14,x,y-h/2,z,f,false);box(g,.13,h,.06,x,y,z,f,false)}
+  else{box(g,w,h,.1,x,y,z,p);box(g,w+.14,.07,.13,x,y+h/2,z,f,false);box(g,w+.14,.07,.13,x,y-h/2,z,f,false);box(g,.06,h,.13,x,y,z,f,false)}
+}
+function boards(b,part,w,h,d,x,y,z,color,axis){
+  box(b.parts[part],w,h,d,x,y,z,b.M(part,color));
+  const lm=b.M(part,0x6e5a43),len=axis==='x'?d:w,n=Math.floor(len/.5);
+  for(let i=1;i<n;i++){const o=-len/2+i*len/n;if(axis==='x')box(b.parts[part],w+.012,h,.018,x,y,z+o,lm,false);else box(b.parts[part],.018,h,d+.012,x+o,y,z,lm,false)}
+}
+function stairsAt(b,x,zTop,floorY,width,color){
+  const m=b.M('stairs',color),n=Math.max(4,Math.round(floorY/.22));
+  for(let i=0;i<n;i++){const y=floorY-(i+1)*floorY/(n+1);box(b.parts.stairs,width,.09,.3,x,y,zTop+.18+i*.3,m)}
+  const run=n*.3,len=Math.hypot(run,floorY),a=Math.atan2(floorY,run);
+  for(const s of [-1,1]){const r=box(b.parts.stairs,.1,.18,len,x+s*width/2,floorY/2,zTop+run/2+.1,m);r.rotation.x=a;const h=box(b.parts.stairs,.07,.07,len,x+s*width/2,floorY/2+.95,zTop+run/2+.1,m);h.rotation.x=a;box(b.parts.stairs,.08,.95,.08,x+s*width/2,.55,zTop+run,m)}
+}
+function railing(b,x0,z0,x1,z1,y,color){
+  const m=b.M('veranda',color),len=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(len/.42));
+  const alongX=Math.abs(x1-x0)>Math.abs(z1-z0);
+  box(b.parts.veranda,alongX?len:.09,.09,alongX?.09:len,(x0+x1)/2,y+.85,(z0+z1)/2,m);
+  for(let i=0;i<=n;i++)box(b.parts.veranda,.06,.85,.06,x0+(x1-x0)*i/n,y+.42,z0+(z1-z0)*i/n,m,false);
+}
+
+/* Souraja: 11,31 (X) × 31,48 (Z), muka di +Z. Tinggi dan detail bersifat konseptual. */
+function makeSouraja(parent,x=0,z=0){
+  const b=newBuilding(parent,'souraja',x,z),W=11.31,D=31.48,FY=2.0,WH=3.0,E=FY+WH,half=D/2,porch=3.6;
+  const tm=C.timber,td=C.timberD;
+  const nx=5,nz=11;
+  const fm=b.M('foundation',0x9a958a),cm=b.M('columns',td),bm=b.M('beams',td);
+  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const px=-W/2+.2+i*(W-.4)/(nx-1),pz=-half+.2+j*(D-.4)/(nz-1);box(b.parts.foundation,.42,.22,.42,px,.11,pz,fm);box(b.parts.columns,.24,FY-.35,.24,px,.2+(FY-.35)/2,pz,cm);if(i===0||i===nx-1||j===nz-1)box(b.parts.columns,.18,WH,.18,px,FY+WH/2,pz,cm)}
+  for(let i=0;i<nx;i++)box(b.parts.beams,.18,.22,D,-W/2+.2+i*(W-.4)/(nx-1),FY-.16,0,bm);
+  for(let j=0;j<nz;j++)box(b.parts.floorStruct,W,.12,.16,0,FY-.02,-half+.2+j*(D-.4)/(nz-1),b.M('floorStruct',td));
+  for(const s of [-1,1])box(b.parts.beams,.2,.2,D,s*(W/2-.1),E-.05,0,bm);
+  const ff=b.M('floorFinish',tm);box(b.parts.floorFinish,W,.12,D,0,FY+.1,0,ff);
+  const wz=(-half+half-porch)/2,wd=D-porch;
+  for(const s of [-1,1]){boards(b,'walls',.12,WH-.25,wd,s*(W/2-.06),FY+WH/2+.04,wz,tm,'x');for(let i=0;i<9;i++){const zz=-half+2+i*(wd-4)/8;windowAt(b,s*(W/2),FY+1.6,zz,'x')}}
+  boards(b,'walls',W,WH-.25,.12,0,FY+WH/2+.04,-half+.06,tm,'z');
+  boards(b,'walls',W,WH-.25,.12,0,FY+WH/2+.04,half-porch,tm,'z');
+  for(const xx of [-3.9,-2.2,2.2,3.9])windowAt(b,xx,FY+1.6,half-porch+.1,'z');
+  box(b.parts.doors,1.5,2.2,.14,0,FY+1.27,half-porch+.08,b.M('doors',0x4b3a2b));
+  const pm=b.M('partitions',0xbba484);
+  for(const zz of [half-porch-8,half-porch-17]){for(const s of [-1,1])box(b.parts.partitions,(W-1.8)/2,WH-.4,.1,s*(W/4+.45),FY+WH/2,zz,pm)}
+  railing(b,-W/2+.1,half-.1,-1.2,half-.1,FY+.16,td);railing(b,1.2,half-.1,W/2-.1,half-.1,FY+.16,td);
+  for(const s of [-1,1])railing(b,s*(W/2-.1),half-porch,s*(W/2-.1),half-.1,FY+.16,td);
+  stairsAt(b,0,half,FY+.1,2.0,td);
+  box(b.parts.ceiling,W-.3,.1,D-.3,0,E-.14,0,b.M('ceiling',0xc9b390));
+  const rise=gableRoof(b,W,D,E+.08,.65,C.roofS,false);
+  gableEnds(b,W,E+.08,rise,-half,half,'atticVent',0xb7996f);
+  const vm=b.M('atticVent',0x3f3328);
+  for(const z of [half+.02,-half-.02])for(let i=0;i<5;i++){const y=E+.55+i*.38,w=W*(1-(y-E)/rise)*.62;box(b.parts.atticVent,w,.11,.07,0,y,z,vm,false)}
+  const om=b.M('ornament',0x8a6a42);
+  for(const z of [half+.66,-half-.66])for(const s of [-1,1]){const r=box(b.parts.ornament,(W/2+.65)/Math.cos(Math.PI/6),.24,.1,s*(W/2+.65)/2,E+rise-(W/2+.65)/2*Math.tan(Math.PI/6)+.14,z,om);r.rotation.z=-s*Math.PI/6}
+  box(b.parts.ground,W+3,.1,D+6,0,-.06,.9,b.M('ground',0xe2dfd4),false);
+  b.dim={W,D,FY,E,top:E+rise+.3};return b;
+}
+/* Huntap panggung: massa konseptual ±36 m² (BUKAN dimensi terverifikasi) */
+function makeHuntap(parent,x=0,z=0){
+  const b=newBuilding(parent,'huntap',x,z),W=5.6,D=6.4,FY=2.2,WH=2.7,E=FY+WH,half=D/2,porch=1.5;
+  const conc=C.huntap,tm=0xb49a76;
+  const fm=b.M('foundation',0x9b9d9b),cm=b.M('columns',conc),bm=b.M('beams',conc),bolt=b.M('columns',0x4a5054);
+  const xs=[-W/2+.14,0,W/2-.14],zs=[-half+.14,0,half-.14,half+porch-.14];
+  for(const px of xs)for(const pz of zs){const verandaCol=pz>half;if(verandaCol&&px===0)continue;box(b.parts.foundation,.55,.25,.55,px,.12,pz,fm);box(b.parts.columns,.26,FY-.25,.26,px,.25+(FY-.25)/2,pz,cm);box(b.parts.columns,.2,verandaCol?2.55:WH,.2,px,FY+(verandaCol?2.55:WH)/2,pz,cm);for(const y of [.5,FY-.35])box(b.parts.columns,.29,.14,.12,px,y,pz,bolt,false)}
+  for(const px of xs){box(b.parts.beams,.2,.26,D+porch,px,FY-.14,porch/2,bm);box(b.parts.beams,.18,.2,D,px,E-.1,0,bm)}
+  for(const pz of zs){box(b.parts.beams,W,.24,.18,0,FY-.15,pz,bm);box(b.parts.beams,W,.18,.18,0,pz>half?FY+2.55:E-.1,pz,bm)}
+  for(let i=0;i<9;i++)box(b.parts.floorStruct,.1,.1,D+porch,-W/2+.2+i*(W-.4)/8,FY+.01,porch/2,b.M('floorStruct',C.timberD));
+  const ff=b.M('floorFinish',tm);box(b.parts.floorFinish,W,.1,D+porch,0,FY+.11,porch/2,ff);
+  const wy=FY+.16+(WH-.35)/2,wh=WH-.35;
+  for(const s of [-1,1]){boards(b,'walls',.09,wh,D-.3,s*(W/2-.1),wy,0,tm,'x');windowAt(b,s*(W/2-.04),FY+1.45,-1.5,'x',.9,1);windowAt(b,s*(W/2-.04),FY+1.45,1.4,'x',.9,1)}
+  boards(b,'walls',W-.3,wh,.09,0,wy,-half+.1,tm,'z');boards(b,'walls',W-.3,wh,.09,0,wy,half-.1,tm,'z');
+  windowAt(b,-1.4,FY+1.45,-half+.04,'z',1,1);windowAt(b,1.4,FY+1.45,-half+.04,'z',1,1);
+  windowAt(b,1.45,FY+1.45,half-.04,'z',1.1,1);
+  box(b.parts.doors,.95,2.05,.12,-1.1,FY+1.19,half-.05,b.M('doors',0x5c4734));
+  const pm=b.M('partitions',0xc6ae8b);box(b.parts.partitions,W-1.4,wh-.1,.08,-.6,wy,-.2,pm);box(b.parts.partitions,.08,wh-.1,2.9,0,wy,-1.65,pm);
+  railing(b,-W/2+.1,half+porch-.08,-.2,half+porch-.08,FY+.16,C.timberD);railing(b,1.3,half+porch-.08,W/2-.1,half+porch-.08,FY+.16,C.timberD);
+  for(const s of [-1,1])railing(b,s*(W/2-.08),half,s*(W/2-.08),half+porch-.1,FY+.16,C.timberD);
+  stairsAt(b,.55,half+porch,FY+.1,1.05,C.timberD);
+  const rise=gableRoof(b,W,D+porch,E+.06,.5,C.zinc,true);
+  ['roofCover','roofStruct'].forEach(k=>b.parts[k].children.forEach(o=>o.position.z+=porch/2));
+  gableEnds(b,W,E+.06,rise,-half,half,'walls',tm);
+  box(b.parts.ceiling,W-.25,.07,D-.25,0,E-.22,0,b.M('ceiling',0xe9e2d0));b.parts.ceiling.visible=false;
+  box(b.parts.ground,W+3,.1,D+6,0,-.06,1.2,b.M('ground',0xe2dfd4),false);
+  b.dim={W,D,FY,E,top:E+rise+.25,porch};return b;
+}
+/* Huntap tapak (objek pendukung), bentuk konseptual */
+function makeGround(parent,x=0,z=0){
+  const b=newBuilding(parent,'ground',x,z),W=5.6,D=6.4,FY=.22,WH=2.7,E=FY+WH,half=D/2;
+  box(b.parts.foundation,W+.15,FY,D+.15,0,FY/2,0,b.M('foundation',0x9b9d9b));
+  const cm=b.M('columns',C.huntap);
+  for(const px of [-W/2+.1,0,W/2-.1])for(const pz of [-half+.1,0,half-.1]){box(b.parts.columns,.2,WH,.2,px,FY+WH/2,pz,cm)}
+  for(const px of [-W/2+.1,W/2-.1])box(b.parts.beams,.2,.18,D,px,E-.09,0,b.M('beams',C.huntap));
+  box(b.parts.floorFinish,W-.1,.06,D-.1,0,FY+.04,0,b.M('floorFinish',0xc7c4bb));
+  const wm=0xd2d0c8,wy=FY+WH/2-.08,wh=WH-.2;
+  for(const s of [-1,1]){box(b.parts.walls,.1,wh,D-.3,s*(W/2-.1),wy,0,b.M('walls',wm));windowAt(b,s*(W/2-.03),FY+1.4,-1.4,'x',.9,1);windowAt(b,s*(W/2-.03),FY+1.4,1.4,'x',.9,1)}
+  for(const s of [-1,1])box(b.parts.walls,W-.3,wh,.1,0,wy,s*(half-.1),b.M('walls',wm));
+  windowAt(b,1.4,FY+1.4,half-.03,'z',1.1,1);box(b.parts.doors,1,2.1,.12,-1,FY+1.06,half-.04,b.M('doors',0x5c4734));
+  const rise=gableRoof(b,W,D,E+.06,.5,C.zinc,true);
+  gableEnds(b,W,E+.06,rise,-half,half,'walls',wm);
+  box(b.parts.ground,W+3,.1,D+4,0,-.06,.5,b.M('ground',0xe2dfd4),false);
+  b.dim={W,D,FY,E,top:E+rise+.25};return b;
+}
+
+/* ===== Figur manusia low-poly ===== */
+const ACTORS={
+  royal:{name:'Royal patron',color:C.royal,role:'Prakarsa kerajaan',auth:'Decision (prakarsa terdokumentasi; rincian otoritas tidak diketahui)',source:'Pemerintah Kota Palu',note:'Representasi simbolis, bukan sosok historis terverifikasi.'},
+  craft:{name:'Traditional craftsmen',color:C.craft,role:'Pelaksanaan konstruksi tradisional',auth:'Unknown — otoritas desain dan material belum terverifikasi',source:'Bassaleng (2011)',note:'Jumlah dan pakaian figur bersifat simbolis.'},
+  user:{name:'Pengguna Souraja',color:C.royal,role:'Keluarga kerajaan dan pengguna bangunan',auth:'Unknown — otoritas penghuni historis belum diketahui',source:'Pemerintah Kota Palu',note:'Simbolis.'},
+  community:{name:'Community',color:C.community,role:'Penyintas, penghuni, pengambil keputusan',auth:'Decision / Collaboration pada lokasi, tata ruang, tipologi',source:'World Habitat (2021)'},
+  elderly:{name:'Elderly residents',color:C.community,role:'Representasi kebutuhan aksesibilitas',auth:'Kebutuhan aksesibilitas menjadi pertimbangan pilihan rumah tapak',source:'ARKOM Indonesia (2021)'},
+  child:{name:'Anak dalam keluarga',color:C.community,role:'Kebutuhan domestik',auth:'Anak-anak tercatat ikut dalam proses',source:'World Habitat (2021)'},
+  arkom:{name:'ARKOM',color:C.arkom,role:'Pendamping perencanaan',auth:'Technical support / Collaboration',source:'World Habitat (2021); Arsip M+'},
+  gov:{name:'Government',color:C.gov,role:'Persetujuan, kebijakan, pendanaan',auth:'Approval — menerima usulan lokasi alternatif',source:'World Habitat (2021)'},
+  worker:{name:'Construction workers',color:0x8c8f86,role:'Pelaksanaan konstruksi',auth:'Keterlibatan konstruksi; bukan otoritas memilih teknologi',source:'World Habitat (2021)'}
+};
+const HUMANS=[];
+function person(parent,type,x,z,s=1,y=0){
+  const A=ACTORS[type],g=grp(parent,x,y,z),m=mat(A.color),skin=mat(C.skin),dk=mat(0x3b3b38);
+  const body=grp(g);
+  const child=type==='child';
+  const legs=[-1,1].map(d=>{const hip=grp(body,d*.12,.78,0);box(hip,.15,.78,.17,0,-.39,0,m,false);return hip});
+  const torso=cyl(body,.2,.26,.68,0,1.12,0,m,8);
+  sph(body,.17,0,1.66,0,skin);
+  const arms=[-1,1].map(d=>{const sh=grp(body,d*.3,1.4,0);box(sh,.1,.62,.11,0,-.29,0,m,false);sh.rotation.z=d*.1;return sh});
+  if(type==='royal'){cyl(body,.19,.17,.14,0,1.86,0,mat(C.royal),6);const st=cyl(body,.03,.03,1.5,.46,.9,.08,mat(0x6b5524),6);const d=new THREE.Mesh(new THREE.OctahedronGeometry(.15),mat(C.royal));d.position.set(.46,1.75,.08);body.add(d)}
+  if(type==='craft'){box(body,.07,.55,.07,.42,.75,.18,mat(0x5c4430),false);box(body,.28,.13,.13,.42,1.05,.18,dk,false)}
+  if(type==='elderly'){body.rotation.x=.17;box(body,.06,.98,.06,.44,.43,.12,mat(0x5c4430),false);box(body,.2,.06,.06,.38,.94,.12,mat(0x5c4430),false)}
+  if(type==='arkom'){const p=box(body,.62,.42,.03,0,1.08,.38,mat(0xffffff));p.rotation.x=-.5;box(p,.6,.05,1.3,0,.15,0,mat(C.arkom),false);box(p,.05,.6,1.3,-.15,0,0,mat(C.arkom),false);arms.forEach(a=>a.rotation.x=-.8)}
+  if(type==='gov'){box(body,.32,.42,.07,.38,.98,.2,mat(0xf1efe6));box(body,.2,.03,.09,.38,1.07,.2,dk,false);box(body,.2,.03,.09,.38,.98,.2,dk,false)}
+  if(type==='worker'){const h=sph(body,.2,0,1.74,0,mat(C.sun));h.scale.y=.65;cyl(body,.25,.25,.04,0,1.72,0,mat(C.sun),12)}
+  g.scale.setScalar(s*(child?.68:1));
+  g.userData={actor:type,legs,arms,face:0};
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.42,.56,24),new THREE.MeshBasicMaterial({color:C.ink,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.04;ring.visible=false;g.add(ring);g.userData.ring=ring;
+  HUMANS.push(g);return g;
+}
+function people(parent,list,s=1,y=0){return list.map(([t,x,z,face])=>{const p=person(parent,t,x,z,s,y);if(face!=null){p.rotation.y=face;p.userData.face=face}return p})}
+function actorCard(type){const A=ACTORS[type];return{title:A.name,desc:A.role+(A.note?'. '+A.note:'.'),actor:A.auth,source:A.source}}
+function selectActor(type){HUMANS.forEach(h=>h.userData.ring.visible=h.userData.actor===type);showCard(actorCard(type));if(S&&S.onActor)S.onActor(type)}
+
+/* ===== 15 scene ===== */
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const UNV='Belum terverifikasi';
+const LG={solid:['solid','Hubungan keputusan terdokumentasi'],dashed:['dashed','Belum terverifikasi'],dotted:['dotted','Konseptual / simulasi'],cont:[C.cont,'Bertahan'],trans:[C.trans,'Berubah'],na:[C.unknown,'Tidak dikodekan / N/D'],
+ community:[C.community,'Community'],arkom:[C.arkom,'ARKOM'],gov:[C.gov,'Government'],royal:[C.royal,'Royal patron'],craft:[C.craft,'Craftsmen'],souraja:[C.timber,'Souraja'],huntap:[C.huntap,'Huntap'],air:[C.air,'Aliran udara'],sun:[C.sun,'Panas matahari']};
+const info=(desc,status,process,evidence,source,actor)=>({desc,status,process,evidence,source,actor});
+const DD='Documented Data',AI='Analytical Interpretation',CS='Conceptual Simulation';
+
+function podium(w,x,z,sx,sz,color=0xdcd8cb){return box(w,sx,.5,sz,x,-.36,z,mat(color))}
+function tableMesh(w,x,z,r=1.8){const g=grp(w,x,0,z);cyl(g,r,r,.12,0,.9,0,mat(0xcdbb99),28);cyl(g,.25,.4,.86,0,.43,0,mat(0x8a7355),10);return g}
+function mini(w,maker,x,y,z,s){const h=grp(w,x,y,z);h.scale.setScalar(s);const b=maker(h);b.show(['ground'],false);return {h,b}}
+function massing(parent,W,D,FY,WH,color,posts=true,m){
+  const g=grp(parent),mm=m||mat(color);
+  if(posts)for(const x of [-.45,0,.45])for(const z of [-.45,-.15,.15,.45])box(g,.3,FY,.3,x*W,FY/2,z*D,mm);
+  box(g,W,WH,D,0,FY+WH/2,0,mm);
+  const rise=W/2*Math.tan(Math.PI/6);
+  poly(g,[[-W/2-.25,FY+WH],[W/2+.25,FY+WH],[0,FY+WH+rise+.14]],D+.5,-D/2-.25,mm);
+  return g;
+}
+function plate(parent,w,d,x,y,z,color,op=1){return box(parent,w,.08,d,x,y,z,mat(color,{transparent:op<1,opacity:op}))}
+
+const SCENES=[
+/* 01 */ function(w){
+  const so=makeSouraja(w,-12,0),hu=makeHuntap(w,11,3);so.show(['ground'],false);hu.show(['ground'],false);
+  podium(w,-12,1,16,39);const pod=podium(w,11,4,13,14);
+  const sp=people(w,[['royal',-14.5,22.5],['craft',-10.5,23],['craft',-8,21.5],['user',-17,21]],1.7,-.1);
+  const hp=people(w,[['community',7.5,11.5],['community',9,12],['child',10.2,12.2],['elderly',11.4,11.6],['arkom',14,11],['gov',16,9.5]],1.7,-.1);
+  const cmp=link(w,[-6,3,2],[8,3,3],'dashed',C.ink,3,.09);
+  const rel=grp(w);rel.visible=false;
+  [[-14.5,22.5,'solid',C.royal,so,16],[-10.5,23,'dashed',C.craft,so,16],[-17,21,'dashed',C.royal,so,14]].forEach(a=>link(rel,[a[0],3,a[1]],[-12,5,a[5]-1],a[2],a[3],2));
+  [[8.2,11.7,'solid',C.community],[14,11,'solid',C.arkom],[16,9.5,'solid',C.gov]].forEach(a=>link(rel,[a[0],3,a[1]],[11,4,7],a[2],a[3],2));
+  addLabel('Royal residence',()=>so.point(0,8.4,8),info('Souraja diprakarsai Raja Yodjokodi sebagai kediaman keluarga kerajaan dan pusat pemerintahan.','Panggung kayu, massa memanjang','Prakarsa kerajaan terdokumentasi',DD,'Pemerintah Kota Palu'),C.royal);
+  addLabel('Traditional craftsmen',()=>V(-10.5,2.8,23),actorCard('craft'),C.craft);
+  addLabel('Community housing',()=>hu.point(0,7,0),info('Hunian keluarga penyintas di Mamboro.','Panggung RISHA, massa kompak','Warga terlibat dalam lokasi, tata ruang, tipologi',DD,'World Habitat (2021)'),C.community);
+  addLabel('Post-disaster recovery',()=>V(7.5,2.8,11.5),info('Rekonstruksi pascabencana 2018, selesai Desember 2020.',null,null,DD,'World Habitat (2021)'),C.community);
+  addLabel('Architectural transformation',cmp.userData.mid,info('Garis ini membandingkan dua objek. Ia BUKAN garis keturunan sejarah: Huntap tidak diasumsikan sebagai turunan langsung Souraja.',null,null,AI,'Laporan Kelompok 7'));
+  const fit=()=>B3(-21,-.5,-19,18,10,24);
+  let front=false,norm=false;
+  const refit=()=>frame(fit(),front?'front':'axon');
+  const scaleTo=n=>{norm=n;const s=n?2.02:1;let f=null;Anim.to(1,k=>{if(!f)f=hu.g.scale.x;const v=f+(s-f)*k;hu.g.scale.setScalar(v);pod.scale.x=13*Math.max(1,v*.8);pod.scale.z=14*Math.max(1,v)})};
+  return {fit:fit(),view:'axon',legend:['royal','craft','community','arkom','gov','solid','dashed'],
+    controls:[{l:'Compare Buildings',t:1,f:on=>{front=on;refit()}},{l:'Show Actors',t:1,f:on=>{rel.visible=on;HUMANS.forEach(h=>h.userData.ring.visible=on)}},{l:'Actual Scale',g:'s',p:1,f:()=>scaleTo(false)},{l:'Normalized Scale',g:'s',f:()=>scaleTo(true)},{note:'Figur diperbesar sebagai ikon aktor. Normalized: lebar muka disamakan.'}],
+    play(){rel.visible=false;sp.concat(hp).forEach((p,i)=>{const z=p.position.z;p.position.z=z+6;walk(p,p.position.x,z,1.6,i*.12)});Anim.after(2.4,()=>rel.visible=true)}};
+},
+/* 02 */ function(w){
+  const hu=makeHuntap(w,0,0);hu.show(['ground'],false);const base=plate(w,9,11,0,-.05,1,0xdcd8cb);
+  const phys=grp(w);plate(phys,8,12,-12,-.05,0,0xe6e0d2);
+  massing(phys,2.4,2.8,.9,1.2,C.timber).position.set(-12,0,-4);
+  [C.timber,C.huntap,C.zinc,0xb49a76].forEach((c,i)=>box(phys,1.2,1.2,1.2,-14.2+i*1.5,.7,.3,mat(c)));
+  const sil=massing(phys,2.4,2.8,.9,1.2,C.ink,true,new THREE.MeshBasicMaterial({color:C.ink}));sil.position.set(-12,0,4);
+  const proc=grp(w);plate(proc,9,12,12,-.05,0,0xdde6df);
+  const fam=people(proc,[['community',10,1.5],['community',11.5,2.2],['child',12.7,2.5],['elderly',14,1.4]],1.5);
+  const o1=mini(proc,makeHuntap,10,0,-3.5,.36),o2=mini(proc,makeGround,14,0,-3.5,.36);
+  const node=cyl(proc,.9,.9,.3,12,.2,4.8,mat(C.community),6);
+  const flows=grp(w);link(flows,[12,2,1.5],[10,2.4,-3.4],'dotted',C.community,2);link(flows,[12,2,1.5],[14,2.4,-3.4],'dotted',C.community,2);link(flows,[12,.6,4.8],[2.5,5,1],'dotted',C.community,4);
+  addLabel('Physical form',()=>V(-12,3,-4),info('Atap, kolom, material, siluet.','Dapat diamati pada produk',null,AI,'ICOMOS (1994)'),C.timber);
+  addLabel('Local knowledge',()=>V(-12,1.6,.3),info('Pengetahuan membangun dan material yang dikenal masyarakat.',null,'Dapat berlanjut walau bentuk berubah',AI,'Zubaidi (2009)'),C.craft);
+  addLabel('Community agency',()=>fam[1],info('Otoritas masyarakat menentukan keberlanjutan atau perubahan bentuk.',null,'Fokus penelitian',AI,'Turner (1976); Arnstein (1969)'),C.community);
+  addLabel('Design decision',()=>V(12,.5,4.8),info('Pemilihan di antara alternatif yang tersedia.',null,null,AI,'World Habitat (2021)'),C.community);
+  addLabel('Living tradition',()=>hu.point(0,7.2,0),info('Tradisi dipahami sebagai sesuatu yang hidup dan dapat beradaptasi.',null,null,AI,'ICOMOS (1999); Feng & Xiao (2021)'));
+  const box_=B3(-16.5,-.2,-7,16.5,8,7);
+  function mode(m){
+    Anim.list=[];
+    phys.visible=m!=='process';proc.visible=m!=='product';flows.visible=m!=='product';
+    hu.explode(m==='product',.55);
+    const x=m==='process'?-7:0;move(hu.g,[x,0,0],1);move(base,[x,-.05,1],1);move(proc,[m==='process'?-10:0,0,0],1);
+    flows.visible=m==='both';
+    if(m==='process'){flows.visible=false;proc.userData.f&&w.remove(proc.userData.f);const f=grp(w);proc.userData.f=f;link(f,[2,2,1.5],[0,2.4,-3.4],'dotted',C.community,2);link(f,[2,2,1.5],[4,2.4,-3.4],'dotted',C.community,2);link(f,[1,2.5,2],[-6,6,0],'dotted',C.community,3)}else if(proc.userData.f){w.remove(proc.userData.f);proc.userData.f=null}
+    frame(m==='product'?B3(-16.5,-.2,-7,5,13,7):m==='process'?B3(-11,-.2,-7,7,8,7):box_,'axon');
+  }
+  return {fit:box_,view:'axon',legend:['community','dotted'],
+    controls:[{l:'Examine Product',g:'m',f:()=>mode('product')},{l:'Examine Process',g:'m',f:()=>mode('process')},{l:'Compare Both',g:'m',p:1,f:()=>mode('both')}],
+    play(){mode('product');Anim.after(2.4,()=>mode('process'));Anim.after(5,()=>mode('both'))}};
+},
+/* 03 */ function(w){
+  const P=[['Zubaidi','2009','Vernacular Process and Product','Arsitektur Kaili sebagai proses dan produk.','Landasan lokal bahwa bangunan terkait pengetahuan dan respons masyarakat.'],
+   ['Turner','1976','Dweller Control','Kendali penghuni atas lingkungan bermukim.','Dasar indikator Community Agency.'],
+   ['Arnstein','1969','Citizen Participation','Partisipasi dibedakan menurut distribusi kekuasaan.','Dasar skala otoritas ordinal.'],
+   ['Feng & Xiao','2021','Dynamic Authenticity','Keaslian terkait budaya hidup, budaya membangun, dan nilai.','Membaca keaslian dalam perubahan.'],
+   ['ICOMOS','1994, 1999','Living Vernacular Heritage','Keaslian dalam konteks budaya dan tradisi membangun yang berubah.','Lensa interpretatif, bukan sertifikasi.']];
+  const pill=[];
+  P.forEach((p,i)=>{const x=-12+i*6,z=-6+Math.abs(i-2)*1.2;const g=grp(w,x,0,z);const ci={title:p[0]+' ('+p[1]+')',desc:'<b>'+p[2]+'.</b> '+p[3],process:p[4],evidence:AI,source:p[0]+' ('+p[1]+')'};g.userData.pick=()=>showCard(ci);
+    cyl(g,1,1.15,5,0,2.5,0,mat(0xd8d3c4),8);cyl(g,1.35,1.35,.3,0,5.15,0,mat(0xbfb9a8),8);
+    const bk=grp(g,0,5.6,0);box(bk,1.4,.14,1,0,0,0,mat(C.community));box(bk,1.3,.28,.92,0,.2,0,mat(0xfbfaf4));box(bk,1.4,.14,1,0,.4,0,mat(C.community));
+    link(w,[x,5,z],[0,2.6,2],'dotted',C.community,1.5);addLabel(p[0]+' · '+p[2],V(x,6.4,z),ci);pill.push(g)});
+  const men=people(w,[['community',0,2],['community',-1.4,2.6],['community',1.4,2.6]],1.7);
+  const flow=[['Community Agency',-8,C.community],['Decision-making',0,0x4f857c],['Architectural Form',8,C.huntap]];
+  flow.forEach((f,i)=>{plate(w,4.6,2,f[1],.1,8,f[2]);addLabel(f[0],V(f[1],.4,8.6),null,f[2]);if(i<2)arrow(w,[f[1]+2.5,.3,8],[f[1]+5.5,.3,8],C.ink,.16)});
+  massing(w,1.6,1.8,.5,.8,C.huntap).position.set(8,.15,7.8);
+  const layers=[['W · Wujud',C.trans],['B · Bentuk',C.sun],['S · Siluet',0x55554f],['P · Proses',C.community]].map((l,i)=>{const m=plate(w,3.4,2.4,14,.4+i*1.5,4,l[1],.9);addLabel(l[0],V(15.7,.4+i*1.5,4),null,l[1]);return m});
+  return {fit:B3(-14,0,-7,18,7.4,10),view:[0,34],legend:['dotted','community'],
+    controls:P.map((p,i)=>({l:p[0],f:()=>pill[i].userData.pick()})),
+    play(){pill.forEach((g,i)=>{g.position.y=-6;move(g,[g.position.x,0,g.position.z],.9,i*.35)});layers.forEach((m,i)=>{const y=m.position.y;m.position.y=y+9;move(m,[14,y,4],.7,2.2+i*.4)})}};
+},
+/* 04 */ function(w){
+  const so=makeSouraja(w,-9,0),hu=makeHuntap(w,10,6);
+  const users=people(w,[['royal',-11,19.5],['user',-7.4,19.8],['community',8.6,13.5],['community',10,14],['child',11,14]],1,0);
+  const dims=grp(w);
+  const d1=dimLine(dims,[-1.3,.1,-15.74],[-1.3,.1,15.74],[.5,0,0]),d2=dimLine(dims,[-14.655,.1,21.5],[-3.345,.1,21.5],[0,0,.5]);
+  const area=plate(dims,5.6,6.4,10,2.45,6,C.sun,.55);area.visible=false;
+  const l1=addLabel('31,48 m (referensi)',d1.userData.mid,info('Dimensi horizontal referensi.',null,null,DD,'Bassaleng (2011)'),C.timber);
+  const l2=addLabel('11,31 m (referensi)',d2.userData.mid,info('Dimensi horizontal referensi.',null,null,DD,'Bassaleng (2011)'),C.timber);
+  const l3=addLabel('36 m² lantai hunian',()=>hu.point(0,2.5,0),info('Luas terdokumentasi. Tidak berarti dimensi pasti 6 × 6 m.','Ruang bawah ±36 m² multifungsi',null,DD,'Fitriaty et al. (2024)'),C.huntap);
+  addLabel('Struktur kayu · massa memanjang',()=>so.point(5.7,3.5,-6),info('Rumah panggung kerajaan Kaili dengan serambi, tangga, atap pelana ±30°.','Referensi tradisional',null,DD,'Bassaleng (2011); Pemerintah Kota Palu'),C.timber);
+  addLabel('RISHA + kayu · massa kompak',()=>hu.point(2.8,1.4,3),info('Beton pracetak RISHA dengan dinding, lantai, dan rangka atap kayu.','Struktur berubah',null,DD,'Fitriaty et al. (2024)'),C.huntap);
+  addLabel('Atap seng bergelombang',()=>hu.point(0,6.6,2),info('Penutup atap Huntap panggung.',null,null,DD,'Fitriaty et al. (2024)'),C.huntap);
+  const b0=B3(-16,0,-17,15,10,23);
+  const sc=s=>{let f=null;Anim.to(1,k=>{if(!f)f=hu.g.scale.x;hu.g.scale.setScalar(f+(s-f)*k)});area.visible=false};
+  return {fit:b0,view:'axon',legend:['souraja','huntap'],
+    controls:[{l:'Building Profile',g:'v',p:1,f:()=>frame(b0,'axon')},{l:'Side View',g:'v',f:()=>frame(null,'side')},{l:'Show Dimensions',t:1,p:1,f:on=>{dims.visible=on;l1.visible=l2.visible=l3.visible=on;area.visible=on&&hu.g.scale.x===1}},{l:'Compare Scale',t:1,f:on=>{sc(on?2.02:1)}},{l:'Show Users',t:1,p:1,f:on=>users.forEach(u=>u.visible=on)},{l:'Reveal Components',t:1,f:on=>{so.explode(on);hu.explode(on);frame(on?B3(-16,0,-17,15,15,23):b0)}},{note:'Compare Scale: aktif = proporsi dinormalisasi.'}],
+    play(){so.explode(true,1,0);hu.explode(true,1,0);Anim.after(.8,()=>{so.explode(false);hu.explode(false)})},init(){area.visible=true}};
+},
+/* 05 */ function(w){
+  const so=mini(w,makeSouraja,-15,0,-6,.55);
+  plate(w,17,18,-13,-.08,2,0xe9e2d1);plate(w,19,18,9,-.08,2,0xdfe6e3);
+  const hu=mini(w,makeHuntap,15,0,-4,.85);
+  tableMesh(w,8,3,2.4);mini(w,makeHuntap,7.1,.98,3,.2);mini(w,makeGround,9.2,.98,3,.2);
+  const sa=people(w,[['royal',-17,7],['craft',-11,8],['craft',-9,6],['user',-14,9]],1.7);
+  const cm=people(w,[['community',1,9],['community',3,10.5],['community',.5,6.5],['arkom',14,9.5],['gov',14.5,2],['worker',16.5,5],['worker',17,7]],1.7);
+  const links=grp(w);
+  const L={royal:()=>link(links,[-17,2.8,7],[-15,5.4,-2],'solid',C.royal,2.5),craft:()=>{link(links,[-11,2.8,8],[-15,5.4,-2],'dashed',C.craft,2.5)},user:()=>link(links,[-14,2.8,9],[-15,5.4,-2],'dashed',C.royal,3.5),
+    community:()=>link(links,[3,2.8,6],[7,1.4,3.6],'solid',C.community,2),arkom:()=>link(links,[12,2.8,6.5],[9,1.4,3.8],'solid',C.arkom,2),gov:()=>link(links,[14.5,2.8,2],[10.2,1.4,2.6],'solid',C.gov,2),worker:()=>link(links,[16.5,2.8,5],[15,3.5,-1],'solid',0x8c8f86,2)};
+  const draw=only=>{[...links.children].forEach(c=>links.remove(c));Object.keys(L).forEach(k=>{if(!only||only===k)L[k]()})};
+  function converge(){walk(cm[0],4.6,5.8,2);walk(cm[1],6.4,6.6,2,.2);walk(cm[2],4.4,3.2,2,.35);walk(cm[3],11.4,5.6,2,.5)}
+  addLabel('Prakarsa kerajaan (terdokumentasi)',()=>sa[0],actorCard('royal'),C.royal);
+  addLabel('Otoritas desain: '+UNV,()=>sa[1],actorCard('craft'),C.unknown);
+  addLabel('Community',()=>cm[1],actorCard('community'),C.community);
+  addLabel('ARKOM · pendamping',()=>cm[3],actorCard('arkom'),C.arkom);
+  addLabel('Government · Approval',()=>cm[4],actorCard('gov'),C.gov);
+  addLabel('Meja perencanaan',V(8,1.2,3),info('Lokakarya perencanaan partisipatif, antara lain 24 Februari 2019.',null,'Collaboration',DD,'Arsip ARKOM, M+'),C.arkom);
+  draw();
+  return {fit:B3(-21,0,-15,19,8,12),view:'high',legend:['royal','craft','community','arkom','gov','solid','dashed'],
+    onActor:t=>draw(L[t]?t:null),
+    controls:['royal','craft','user','community','arkom','gov','worker'].map(t=>({l:ACTORS[t].name,g:'a',f:()=>selectActor(t)})).concat([{l:'Semua hubungan',g:'a',p:1,f:()=>{HUMANS.forEach(h=>h.userData.ring.visible=false);$('#card').hidden=true;draw()}}]),
+    init(){converge()},
+    play(){[[1,9],[3,10.5],[.5,6.5],[14,9.5]].forEach((p,i)=>cm[i].position.set(p[0],0,p[1]));links.visible=false;Anim.after(.6,converge);Anim.after(3.4,()=>links.visible=true)}};
+},
+/* 06 */ function(w){
+  const so=makeSouraja(w,-9,0),hu=makeHuntap(w,10,4);so.show(['ground','partitions'],false);hu.show(['ground','partitions'],false);
+  const kept=['walls','windows','doors','floorStruct','floorFinish'],changed=['columns','beams','ceiling','atticVent'],other=['foundation','roofStruct','roofCover','stairs','veranda','ornament'];
+  for(const b of [so,hu]){b.tint(kept,C.cont);b.tint(changed,C.trans);b.tint(other,0xc9c7bf)}
+  const ghost=(y,h,tri)=>{const g=tri?new THREE.EdgesGeometry(new THREE.ConeGeometry(2.4,h,3)):new THREE.EdgesGeometry(new THREE.BoxGeometry(5.4,h,6.2));const l=new THREE.LineSegments(g,new THREE.LineDashedMaterial({color:C.trans,dashSize:.3,gapSize:.2}));l.computeLineDistances();l.position.set(10,y,4);if(tri)l.scale.z=.1;w.add(l);return l};
+  const gc=ghost(4.7,.1),gv=ghost(8,1.5,true);
+  const act=people(w,[['craft',-14,19.5],['craft',-6,20],['worker',7,11],['worker',13,11.5],['arkom',15,9]],1.5);
+  const comp={columns:['Struktur utama','Kayu','RISHA (beton pracetak)','1 — berubah'],beams:['Struktur utama','Kayu','RISHA (beton pracetak)','1 — berubah'],walls:['Dinding','Kayu','Kayu','0 — bertahan'],floorFinish:['Lantai','Kayu','Kayu','0 — bertahan'],floorStruct:['Lantai','Kayu','Kayu','0 — bertahan'],ceiling:['Plafon','Ada','Tidak ada','1 — berubah'],atticVent:['Ventilasi loteng','Ada','Tidak tersedia','1 — berubah'],roofCover:['Penutup atap','Material historis belum terkode','Seng bergelombang','N/D — tidak dihitung'],stairs:['Tangga','—','—','N/D — tidak dihitung'],ornament:['Ornamen','—','—','N/D — tidak dihitung']};
+  const cc=k=>{const c=comp[k]||['Komponen lain','—','—','N/D — tidak termasuk indikator'];return{title:c[0],desc:'Awal (Souraja): <b>'+c[1]+'</b><br>Akhir (Huntap): <b>'+c[2]+'</b>',status:'Skor '+c[3],actor:'Otoritas keputusan material '+UNV.toLowerCase(),evidence:AI,source:'Bassaleng (2011); Fitriaty et al. (2024)'}};
+  addLabel('Struktur: berubah (1)',()=>so.point(5.5,1.2,11),cc('columns'),C.trans);
+  addLabel('RISHA',()=>hu.point(2.7,.9,3),cc('columns'),C.trans);
+  addLabel('Dinding: bertahan (0)',()=>so.point(5.7,3.6+so.parts.walls.position.y,0),cc('walls'),C.cont);
+  addLabel('Lantai: bertahan (0)',()=>hu.point(2.8,2.3+hu.parts.floorFinish.position.y,3),cc('floorFinish'),C.cont);
+  addLabel('Plafon: ada',()=>so.point(5.5,4.9+so.parts.ceiling.position.y,-9),cc('ceiling'),C.trans);
+  const lg=addLabel('Plafon: tidak ada (1)',()=>gc,cc('ceiling'),C.trans);
+  addLabel('Ventilasi loteng: ada',()=>so.point(0,7+so.parts.atticVent.position.y,15.7),cc('atticVent'),C.trans);
+  addLabel('Ventilasi loteng: tidak tersedia',()=>gv,cc('atticVent'),C.trans);
+  const bx=B3(-16,0,-17,15,15,22),bc=B3(-16,0,-17,15,9,22);
+  let ex=false;
+  function explode(on){ex=on;so.explode(on);hu.explode(on);move(gc,[10,on?7.1:4.7,4],1.2);move(gv,[10,on?11.6:8,4],1.2);frame(on?bx:bc)}
+  function iso(keys){for(const b of [so,hu])b.only(keys||PARTS.filter(p=>p!=='ground'&&p!=='partitions'));if(!keys){so.show(['ceiling'],true);hu.show(['ceiling'],false)}const g=!keys||keys.includes('ceiling');gc.visible=gv.visible=g;lg.visible=g}
+  hu.show(['ceiling'],false);
+  return {fit:bx,view:'axon',legend:['cont','trans','na','craft','arkom'],
+    onPart:(b,k)=>showCard(cc(k)),
+    controls:[{l:'Explode',g:'e',p:1,f:()=>explode(true)},{l:'Reassemble',g:'e',f:()=>{iso(null);explode(false)}},{l:'Isolate Retained Elements',g:'i',f:()=>iso(kept)},{l:'Isolate Transformed Elements',g:'i',f:()=>iso(changed)},{l:'Semua Elemen',g:'i',p:1,f:()=>iso(null)},{l:'Show Actors',t:1,p:1,f:on=>act.forEach(a=>a.visible=on)},{note:'Klik komponen untuk material, skor, sumber.'}],
+    init(){explode(true)},play(){explode(false);Anim.after(1.6,()=>explode(true))}};
+},
+/* 07 */ function(w){
+  const A={W:11.31,D:31.48},B={W:5.6,D:6.4};
+  const s=grp(w,-17,0,0),h=grp(w,17,0,0),m=grp(w,1,0,0);
+  const sm=massing(s,A.W,A.D,2,3,C.white),hm=massing(h,B.W,B.D,2.2,2.7,C.white);
+  const morph=massing(m,A.W,A.D,2,3,0xf7f4ea);
+  const boxes=grp(w);[[s,A,8.5],[h,B,6.6]].forEach(([g,d,H])=>{const l=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(d.W,H,d.D)),new THREE.LineBasicMaterial({color:C.trans}));l.position.y=H/2;g.add(l);boxes.add&&0;l.userData.bb=1});
+  const r1=people(w,[['royal',-1,19],['user',1.5,19.5],['user',3.5,19]],1.5);
+  const r2=people(w,[['community',-1,6],['community',1.2,6.4],['child',3,6.5]],1.5);r2.forEach(p=>p.scale.multiplyScalar(.001));
+  const base=r2.map((p,i)=>1.5*(i===2?.68:1));
+  const comp=grp(w,30,0,12);cyl(comp,3,3,.1,0,0,0,mat(0xe4e1d6),32);arrow(comp,[0,.2,1.8],[0,.2,-2.8],C.ink,.18);comp.visible=false;
+  const fa=[arrow(s,[0,.3,A.D/2],[0,.3,A.D/2+7],C.trans,.25),arrow(h,[0,.3,B.D/2],[0,.3,B.D/2+7],C.trans,.25)];fa.forEach(a=>a.visible=false);
+  const prog=grp(w);prog.visible=false;
+  const zc=[0xd9bd80,0xc9a66b,0xb99057,0xa77f4c,0x8d6b40];[3.6,8,9,6,4.88].reduce((z,len,i)=>{plate(prog,A.W,len-.15,-17,.1,z-len/2,zc[i]);return z-len},A.D/2);
+  [[0xa8c4bc,5.6,1.5,0,3.95],[0x78a399,5.6,3,0,1.5],[0x4d877c,2.8,3.3,-1.4,-1.65],[0x35685f,2.8,3.3,1.4,-1.65]].forEach(z=>plate(prog,z[1]-.1,z[2]-.1,17+z[3],.1,z[4],z[0]));
+  let t=0;
+  const lm=addLabel('Interpolasi komparatif · t = 0,00',V(1,10,0),info('Perubahan massa ini interpolasi visual, bukan proses sejarah langsung.',null,null,CS,'Laporan Kelompok 7'),C.sun);
+  function set(v){t=v;const W=A.W+(B.W-A.W)*v,D=A.D+(B.D-A.D)*v;morph.scale.set(W/A.W,1+(.9-1)*v*.5,D/A.D);r1.forEach(p=>{p.scale.setScalar(Math.max(.001,1.5*(1-v)));p.position.z=D/2+3});r2.forEach((p,i)=>{p.scale.setScalar(Math.max(.001,base[i]*v));p.position.z=D/2+3});lm.set('Interpolasi komparatif · t = '+v.toFixed(2).replace('.',','));const r=$('#morph');if(r&&+r.value!==v)r.value=v}
+  const go=v=>{const f=t;Anim.to(1.4,k=>set(f+(v-f)*k))};
+  addLabel('Souraja · pembatas 356,04 m²',()=>V(s.position.x,8.5,s.position.z),info('31,48 × 11,31 m.','Massa memanjang',null,DD,'Bassaleng (2011)'),C.timber);
+  addLabel('Huntap · lantai 36 m²',()=>V(h.position.x,7,h.position.z),info('Dimensi massa pada model konseptual.','Massa kompak',null,DD,'Fitriaty et al. (2024)'),C.huntap);
+  const o1=addLabel('Muka 90° (timur)',()=>fa[0].localToWorld(V(0,.3,A.D/2+7)),info('Arah muka Souraja.',null,null,DD,'Bassaleng (2011)'),C.trans);
+  const o2=addLabel('Muka 247,5° (BBD)',()=>fa[1].localToWorld(V(0,.3,B.D/2+7)),info('Selisih arah muka 157,5°; selisih sumbu 22,5°.',null,null,DD,'Fitriaty et al. (2024)'),C.trans);
+  const nl=addLabel('U (utara)',V(30,.3,9),null);o1.visible=o2.visible=nl.visible=false;
+  const pl=[['Souraja: Gandaria → ruang penerimaan → keluarga',V(-17,.2,12)],['Huntap: teras, ruang keluarga, kamar',V(17,.2,1)]].map(a=>addLabel(a[0],a[1],info('Program ruang skematik; ukuran zona konseptual.',null,null,CS,'Pemerintah Kota Palu')));pl.forEach(p=>p.visible=false);
+  const base_=B3(-24,0,-17,22,9,22);
+  const state={orient:false,prog:false};
+  function refresh(){const o=state.orient,p=state.prog;comp.visible=o;fa.forEach(a=>a.visible=o);o1.visible=o2.visible=nl.visible=o;
+    s.rotation.y=o?Math.PI-Math.PI/2:0;h.rotation.y=o?Math.PI-247.5*Math.PI/180:0;prog.visible=p&&!o;pl.forEach(x=>x.visible=p&&!o);
+    sm.visible=hm.visible=!p||o;m.visible=!(o||p);r1.concat(r2).forEach(x=>x.visible=!(o||p));lm.visible=m.visible;
+    frame(o?B3(-36,0,-12,34,6,16):base_,o||p?'top':[12,40])}
+  return {fit:base_,view:[12,40],legend:['souraja','huntap'],
+    controls:[{slider:'Transformation Slider',id:'morph',f:v=>set(v)},{l:'Compare Actual Scale',g:'n',p:1,f:()=>{Anim.to(1,k=>h.scale.setScalar(h.scale.x+(1-h.scale.x)*k))}},{l:'Normalize Geometry',g:'n',f:()=>{Anim.to(1,k=>h.scale.setScalar(h.scale.x+(2.02-h.scale.x)*k))}},{l:'Show Orientation',t:1,f:on=>{state.orient=on;refresh()}},{l:'Show Spatial Program',t:1,f:on=>{state.prog=on;refresh()}}],
+    init(){set(0)},play(){set(0);Anim.after(.8,()=>go(1))}};
+},
+/* 08 */ function(w){
+  const cols=[0,1,2,3],models={s:[],h:[]};
+  const hide=['ground','partitions','ceiling','ornament'];
+  for(const k of ['s','h'])cols.forEach(i=>{const holder=grp(w);const b=(k==='s'?makeSouraja:makeHuntap)(holder);b.show(hide,false);
+    if(i>0)b.show(['stairs'],false);
+    if(i===1)b.tint(PARTS,C.white);
+    if(i>=2)b.g.traverse(o=>{if(o.isMesh){o.material=new THREE.MeshBasicMaterial({color:i===2?0xfdfcf8:C.ink});o.castShadow=false}if(o.isLineSegments)o.material.opacity=i===2?.9:0});
+    models[k].push(holder)});
+  const feats=grp(w);
+  const ppl=[];
+  let side=false,overlay=false,SP=16;
+  const rowY={s:11,h:0};
+  const over=grp(w);
+  function silo(src,color,sc){const c=src.clone(true);c.traverse(o=>{if(o.isMesh){o.material=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.5,depthWrite:false})}if(o.isLineSegments)o.visible=false});c.position.set(0,0,0);c.scale.setScalar(sc);return c}
+  const names=['Detailed model','White massing','Orthographic elevation','Black silhouette'];
+  const colL=cols.map(i=>addLabel(names[i],V(0,0,0),null));
+  const rl=[addLabel('Atap pelana',V(0,0,0),info('S1: pelana pada kedua objek.','Bertahan (d = 0)',null,AI,'Bassaleng (2011); Fitriaty et al. (2024)'),C.cont),addLabel('Kemiringan ±30°',V(0,0,0),info('S2: sekitar 30° pada kedua sumber.','Bertahan (d = 0)',null,AI,'Bassaleng (2011); Fitriaty et al. (2024)'),C.cont),addLabel('Lantai terangkat · kolong',V(0,0,0),info('S3: lantai hunian terangkat.','Bertahan (d = 0)',null,AI,'Bassaleng (2011); Fitriaty et al. (2024)'),C.cont)];
+  const sl=addLabel('Souraja',V(0,0,0),null,C.timber),hl=addLabel('Huntap',V(0,0,0),null,C.huntap);
+  function layout(){
+    SP=side?38:15.5;const x=i=>(i-1.5)*SP;
+    for(const k of ['s','h'])models[k].forEach((g,i)=>{g.position.set(x(i),rowY[k],0);g.rotation.y=side?-Math.PI/2:0;g.visible=!overlay});
+    [...feats.children].forEach(c=>feats.remove(c));[...over.children].forEach(c=>over.remove(c));ppl.forEach(p=>{w.remove(p)});ppl.length=0;
+    if(!overlay){for(const k of ['s','h']){const hw=side?(k==='s'?15.7:3.9):(k==='s'?5.7:2.8);people(w,[['community',x(3)-hw*.4,2],['community',x(3)+hw*.4,2]],1,rowY[k]).forEach(p=>{p.position.z=side?6:17;if(k==='s')p.userData.actor='user';ppl.push(p)})}}
+    const anchor=overlay?[0,0,6.05,12.5]:[x(3),rowY.s,11.31/2,0];
+    colL.forEach((l,i)=>{l.visible=!overlay;l.anchor=V(x(i),21,0)});
+    sl.anchor=overlay?V(-4,6,0):V(x(0)-(side?14:6),rowY.s+1,17);hl.anchor=overlay?V(2,3,0):V(x(0)-(side?4:3),rowY.h+1,17);
+    if(overlay){const hs=8.5/6.6;const a=silo(models.s[0],C.timber,1),b=silo(models.h[0],0x3d6f9a,hs*1.0);a.rotation.y=b.rotation.y=side?-Math.PI/2:0;a.visible=b.visible=true;over.add(a,b)}
+    const bx=overlay?(side?18:8):x(3)+(side?17:7);
+    frame(B3(-bx,0,-1,bx,overlay?10:21.5,1),'front');
+    feature();
+  }
+  let showF=true;
+  function feature(){[...feats.children].forEach(c=>feats.remove(c));rl.forEach(l=>l.visible=showF&&!overlay&&!side);if(!showF||overlay||side)return;
+    const x=1.5*SP,m=new THREE.MeshBasicMaterial({color:C.cont});
+    for(const [k,Wd,FY,E] of [['s',11.31,2,5.08],['h',5.6,2.2,4.96]]){const y=rowY[k],rise=Wd/2*Math.tan(Math.PI/6),half=Wd/2+.6;
+      for(const s of [-1,1]){const b=box(feats,half/Math.cos(Math.PI/6),.22,.1,x+s*half/2,y+E+rise-half/2*.577+.35,18,m,false);b.rotation.z=-s*Math.PI/6}
+      box(feats,Wd+1,.2,.1,x,y+FY+.1,18,m,false);box(feats,Wd+1,.1,.1,x,y,18,m,false)}
+    rl[0].anchor=V(x,rowY.s+8.9,18);rl[1].anchor=V(x+4,rowY.s+6.3,18);rl[2].anchor=V(x+3,rowY.h+2.3,18)}
+  return {fit:B3(-31,0,-1,31,21.5,1),view:'front',legend:['cont','souraja','huntap','dotted'],
+    controls:[{l:'Front View',g:'v',p:1,f:()=>{side=false;layout()}},{l:'Side View',g:'v',f:()=>{side=true;layout()}},{l:'Silhouette Overlay',t:1,f:on=>{overlay=on;layout()}},{l:'Show Retained Features',t:1,p:1,f:on=>{showF=on;feature()}},{l:'Restore Detailed Model',f:()=>{overlay=false;side=false;go(S.index)}},{note:'Overlay: tinggi dinormalisasi, simulasi konseptual.'}],
+    init(){layout()},play(){for(const k of ['s','h'])models[k].forEach((g,i)=>{g.scale.setScalar(.001);Anim.to(.8,v=>g.scale.setScalar(Math.max(.001,v)),i*.7)})}};
+},
+/* 09 */ function(w){
+  const so=makeSouraja(w,-9,0),hu=makeHuntap(w,8,0);so.show(['partitions','ornament'],false);hu.show(['partitions'],false);
+  so.clip(new THREE.Plane(V(0,0,-1),4));hu.clip(new THREE.Plane(V(0,0,-1),.4));
+  const sun=grp(w),heat=grp(w),heatC=grp(w),air=grp(w);heatC.visible=false;
+  for(const cx of [-9,8])for(let i=0;i<3;i++)arrow(sun,[cx-8+i*2,15-i*.3,3],[cx-3.5+i*2,cx<0?7.9+(i>1?.4:i*.3):(i===1?7:6.4),4.5],C.sun,.18);
+  for(const dx of [-3,0,3])arrow(heat,[-9+dx,7-Math.abs(dx)*.4,4.6],[-9+dx,5.15,4.6],C.sun,.13);
+  for(const s of [-1,1])arrow(heat,[-9+s,6.3,4.6],[-9+s*6,5.7,4.6],C.trans,.12);
+  for(const dx of [-1.4,0,1.4])arrow(heat,[8+dx,6.2-Math.abs(dx)*.4,1],[8+dx,3.4,1],C.sun,.15);
+  for(const dx of [-1.4,0,1.4])arrow(heatC,[8+dx,6.2-Math.abs(dx)*.4,1],[8+dx,4.85,1],C.sun,.15);
+  const am=new THREE.MeshBasicMaterial({color:C.air}),flows=[];
+  for(const [cx,half,z,ys] of [[-9,5.7,4.8,[3.6,1.1]],[8,2.8,1.2,[3.7,1.2]]])for(const y of ys)for(let i=0;i<9;i++){const p=sph(air,.15,0,y,z,am);p.castShadow=false;flows.push({p,x0:cx-half-3,len:half*2+6,o:i/9,y})}
+  const occ=people(w,[['user',-11,4.4],['royal',-7,4.4],['community',7,1],['child',9,1],['community',6.5,2.2],['elderly',9.8,2.4]],1);
+  [2.2,2.2,2.36,2.36,0,0].forEach((y,i)=>occ[i].position.y=y);occ[0].position.y=occ[1].position.y=2.16;
+  addLabel('Plafon / lantai loteng',V(-12,4.9,4.2),info('Ruang atap dipisahkan dari ruang hunian.','Ada',null,DD,'Bassaleng (2011)'),C.timber);
+  addLabel('Ventilasi loteng',V(-15,5.8,4.6),info('Jalur keluar udara panas ruang atap (ilustratif).','Ada',null,DD,'Bassaleng (2011)'),C.timber);
+  const lc=addLabel('Tanpa plafon: panas atap masuk ruang',V(9.4,4.6,1),info('Unit Huntap yang diteliti tidak memiliki plafon.','Tidak ada','Pihak yang memutuskan: '+UNV.toLowerCase(),DD,'Fitriaty et al. (2024)'),C.sun);
+  addLabel('Maks. 34,6°C (Huntap)',V(8,5.3,1),info('Batas atas nyaman studi: 29,06°C. Udara interior 0,142–1,564 m/s.',null,null,DD,'Fitriaty et al. (2024)'),C.trans);
+  addLabel('Penghawaan bawah lantai',V(12,1.2,1.2),info('Kedua bangunan memiliki lantai terangkat.','Bertahan',null,AI,'Bassaleng (2011); Fitriaty et al. (2024)'),C.air);
+  addLabel('Teritisan dan teras',V(-3,5,4),info('Pembayangan: serambi/teras dan teritisan.',null,null,DD,'Bassaleng (2011); Fitriaty et al. (2024)'));
+  let t=0,flow=true;
+  return {fit:B3(-18,0,-15,15,14,6),view:'section',legend:['sun','air','dotted'],
+    tick(dt){if(flow&&!reduced&&!Anim.paused)t+=dt*.16;for(const f of flows){const k=(f.o+t)%1;f.p.position.x=f.x0+k*f.len;f.p.position.y=f.y+Math.sin(k*9)*.12}},
+    controls:[{l:'Toggle Sun',t:1,p:1,f:on=>{sun.visible=on;const c=hu.parts.ceiling.visible;heat.visible=on;heatC.visible=on&&c;if(on&&c){heat.children.slice(-3).forEach(a=>a.visible=false)}}},{l:'Toggle Airflow',t:1,p:1,f:on=>air.visible=on},{l:'Reveal Roof Section',t:1,p:1,f:on=>{so.clip(on?new THREE.Plane(V(0,0,-1),4):null);hu.clip(on?new THREE.Plane(V(0,0,-1),.4):null);heat.visible=air.visible=on;frame(null,on?'section':'axon')}},{l:'Show Occupants',t:1,p:1,f:on=>occ.forEach(o=>o.visible=on)},{l:'Compare Ceiling',t:1,f:on=>{hu.show(['ceiling'],on);heat.children.slice(-3).forEach(a=>a.visible=!on);heatC.visible=on&&sun.visible;lc.set(on?'Plafon konseptual: panas tertahan di atas (ilustratif)':'Tanpa plafon: panas atap masuk ruang')}},{note:'Ilustrasi mekanisme, bukan simulasi termal.'}],
+    play(){heat.visible=air.visible=false;sun.visible=true;Anim.after(1.2,()=>heat.visible=true);Anim.after(2.4,()=>air.visible=true)}};
+},
+/* 10 */ function(w){
+  const so=makeSouraja(w,-11,-3),hu=makeHuntap(w,8,0);
+  const str=['foundation','columns','beams','floorStruct','roofStruct'];so.only(str);hu.only(str);
+  const tb=grp(w,13,0,9);box(tb,5,.15,2.2,0,.9,0,mat(0xcdbb99));for(const x of [-2.2,2.2])for(const z of [-.9,.9])box(tb,.15,.85,.15,x,.43,z,mat(0x8a7355));
+  const pm=mat(C.huntap);for(let i=0;i<3;i++){const g=grp(tb,-1.5+i*1.5,1.05,0);box(g,1.2,.16,.28,0,0,-.6,pm);box(g,1.2,.16,.28,0,0,.5,pm);box(g,.22,.16,1.1,-.5,0,0,pm);const d=box(g,1.4,.14,.2,0,0,0,pm);d.rotation.y=.8}
+  const inst=person(w,'worker',16.8,10,1.6);const learn=people(w,[['community',9,12],['community',11.5,12.8],['community',14,12.6]],1.6);learn.forEach(p=>p.rotation.y=p.userData.face=Math.PI*.85);
+  const cr=people(w,[['craft',-15,15],['craft',-8,15.5]],1.6);const wk=people(w,[['worker',3,6],['worker',2.5,2]],1.6);
+  const kt=grp(w);kt.visible=false;learn.forEach(p=>link(kt,[16.8,3,10],[p.position.x,2.9,p.position.z],'dotted',C.community,2.2));
+  const au=grp(w);au.visible=false;link(au,[11.5,2.8,12.8],[8,5,3],'solid',C.community,3);const q=new THREE.Mesh(new THREE.OctahedronGeometry(1),mat(C.unknown));q.position.set(16,9,0);au.add(q);link(au,[11.5,3,12.8],[16,9,0],'dashed',0x77776f,3);
+  const la=addLabel('Pemilih RISHA: '+UNV,V(16,10,0),info('Dokumentasi tidak menyebut siapa yang memutuskan sistem struktur.',null,'Unknown Decision Authority','Belum ada bukti','World Habitat (2021)'),C.unknown);
+  const lb=addLabel('Keterlibatan konstruksi (terdokumentasi)',V(10,4.8,7.5),info('Penyintas memproduksi dan merakit panel.',null,'Keterlibatan ≠ otoritas',DD,'World Habitat (2021)'),C.community);la.visible=lb.visible=false;
+  addLabel('Rangka kayu',()=>so.point(5.5,3.5,6),info('Kolom dan balok kayu, pertukangan tradisional. Sambungan tidak direkonstruksi.',null,null,DD,'Bassaleng (2011)'),C.timber);
+  addLabel('Rangka modular RISHA',()=>hu.point(2.7,3.4,3),info('Komponen beton pracetak. Skema analitis, bukan detail sambungan.',null,null,DD,'Fitriaty et al. (2024)'),C.huntap);
+  addLabel('Panel RISHA (ilustratif)',V(13,1.3,9),info('Bentuk panel disederhanakan.',null,null,CS,'Fitriaty et al. (2024)'),C.huntap);
+  addLabel('Instruktur teknis',()=>inst,info('Tenaga ahli mendampingi produksi dan perakitan panel. 21 penyintas tersertifikasi.',null,null,DD,'World Habitat (2021)'),C.arkom);
+  const bx=B3(-18,0,-20,19,14,16);
+  function seq(){for(const b of [so,hu]){b.explode(false,1,0);str.forEach((k,i)=>{const g=b.parts[k];g.visible=false;g.position.y=7;Anim.after(2.2+i*.9,()=>g.visible=true);move(g,[0,0,0],.8,2.2+i*.9)})}walk(wk[0],4.5,3,2,2);walk(wk[1],4,-1,2,2.3)}
+  const exp=on=>{for(const b of [so,hu])str.forEach((k,i)=>move(b.parts[k],[0,on?i*1.25:0,0],1))};
+  return {fit:bx,view:'axon',legend:['solid','dashed','dotted','craft','community'],
+    controls:[{l:'Isolate Timber Frame',g:'i',f:()=>{so.g.visible=true;hu.g.visible=false;frame(B3(-18,0,-20,-4,14,16))}},{l:'Isolate RISHA',g:'i',f:()=>{so.g.visible=false;hu.g.visible=true;frame(B3(2,0,-5,19,13,14))}},{l:'Keduanya',g:'i',p:1,f:()=>{so.g.visible=hu.g.visible=true;frame(bx)}},{l:'Exploded',t:1,p:1,f:exp},{l:'Play Construction Sequence',f:()=>{Anim.clear();kt.visible=true;seq()}},{l:'Show Knowledge Transfer',t:1,f:on=>kt.visible=on},{l:'Show Decision Authority',t:1,f:on=>{au.visible=la.visible=lb.visible=on}}],
+    init(){exp(true)},play(){kt.visible=false;Anim.after(.6,()=>kt.visible=true);arms();seq();function arms(){Anim.to(2,k=>{inst.userData.arms[1].rotation.x=-Math.abs(Math.sin(k*12))*1.4})}}};
+},
+/* 11 */ function(w){
+  const so=makeSouraja(w,-9,0),hu=makeHuntap(w,10,3);
+  const open=['ground','foundation','columns','beams','floorStruct','floorFinish','stairs','veranda'];so.only(open);hu.only(open);
+  so.parts.columns.children.forEach(c=>{if(c.position.y>2.5)c.visible=false});hu.parts.columns.children.forEach(c=>{if(c.position.y>2.5)c.visible=false});
+  const zs=grp(w),zh=grp(w);
+  const Z=[['Serambi / Gandaria',3.6,0xe3c98f,'Ruang transisi'],['Penerimaan (Lonta Karavana)',8,0xc9a35f,'Penerimaan tamu'],['Musyawarah (Lonta Tatangana)',9,0xb4884a,'Musyawarah'],['Keluarga (Lonta Rarana)',6,0x9a7440,'Kegiatan keluarga'],['Ruang privat',4.88,0x7a5c33,'Posisi konseptual']];
+  let z=15.74;Z.forEach(a=>{plate(zs,10.9,a[1]-.18,-9,2.24,z-a[1]/2,a[2]);addLabel(a[0],V(-3.7,2.4,z-a[1]/2),info(a[3]+'. Batas zona konseptual.',null,null,CS,'Pemerintah Kota Palu'),a[2]);z-=a[1]});
+  [['Teras',5.4,1.4,0,3.95,0xa8c4bc],['Ruang keluarga / domestik',5.4,3.2,0,1.45,0x78a399],['Kamar tidur',2.65,2.9,-1.4,-1.65,0x4d877c],['Kamar tidur',2.65,2.9,1.4,-1.65,0x35685f]].forEach((a,i)=>{plate(zh,a[1],a[2],10+a[3],2.42,3+a[4],a[5]);if(i<3)addLabel(a[0],V(10+a[3],2.6,3+a[4]),info('Denah skematik.',null,null,CS,'World Habitat (2021)'),a[5])});
+  plate(zh,5.4,6.2,10,.1,3,0xcfe0da);addLabel('Kolong multifungsi',V(12.8,.3,6),info('Ruang bawah ±36 m² berpotensi multifungsi.',null,null,DD,'Fitriaty et al. (2024)'),C.community);
+  const royal=people(zs,[['user',-11,14],['royal',-9,9],['user',-6.5,7.5],['user',-11.5,7],['user',-11,-.5],['user',-7,-1],['user',-9,1],['user',-10,-8.5],['user',-7.5,-8]],1.2,2.28);
+  const family=people(zh,[['community',9,7],['community',9,4.8],['child',10.6,4.5],['elderly',11.5,5],['child',8.5,1.4]],1.2,2.45);
+  const under=people(zh,[['community',9,3],['community',11,4]],1.2,.12);
+  const act=(list,pts)=>list.forEach((p,i)=>{const t=pts?pts[i]:[p.position.x,p.position.z];p.position.x+=((i%2)?3:-3);walk(p,t[0],t[1],1.5,i*.15)});
+  const pos=list=>list.map(p=>[p.position.x,p.position.z]);const rp=pos(royal),fp=pos(family);
+  const cmp=grp(w);cmp.visible=false;link(cmp,[-5,3,6],[8,3,6],'dotted',C.ink,4);
+  const lc=addLabel('Kerajaan & adat ↔ hunian keluarga',V(1.5,5.4,6),info('Dua konteks sosial berlainan; bukan bukti hilangnya budaya.','Makna berubah',null,AI,'Laporan Kelompok 7'));lc.visible=false;
+  const bx=B3(-16,0,-17,15,5.5,21);
+  return {fit:bx,view:'high',legend:['royal','community','dotted'],
+    controls:[{l:'Show Royal Activities',t:1,p:1,f:on=>{royal.forEach(p=>p.visible=on);if(on)act(royal,rp)}},{l:'Show Family Activities',t:1,p:1,f:on=>{family.concat(under).forEach(p=>p.visible=on);if(on)act(family,fp)}},{l:'Reveal Spatial Zoning',t:1,p:1,f:on=>{[zs,zh].forEach(g=>g.children.forEach(c=>{if(c.isMesh)c.visible=on}))}},{l:'Compare Social Functions',t:1,f:on=>{cmp.visible=lc.visible=on}},{note:'Aktivitas figur bersifat simbolis.'}],
+    play(){act(royal,rp);act(family,fp)}};
+},
+/* 12 */ function(w){
+  tableMesh(w,0,0,5);mini(w,makeHuntap,-2,.98,-.6,.34);mini(w,makeGround,2,.98,-.6,.34);
+  const sp=plate(w,3.4,2.2,0,1.02,2.4,0xe9efe4);for(let i=0;i<8;i++)box(w,.55,.08,.6,-1.15+(i%4)*.76,1.1,1.95+Math.floor(i/4)*.85,mat(0xb7c9b4));
+  for(let i=0;i<3;i++)box(w,.9,.05,1.2,-3.2+i*.1,1+i*.05,1.2,mat(0xffffff));for(let i=0;i<3;i++)box(w,1.2,.18,.2,3.2,1.06+i*.2,1.4,mat(C.huntap));
+  const at=[['community',-6,3.4],['community',-4.2,5.4],['community',-6.6,.8],['arkom',6,3.4],['gov',6.8,.2],['worker',4.4,5.4]];
+  const ppl=at.map(a=>{const p=person(w,a[0],a[1],a[2],1.6);p.rotation.y=p.userData.face=Math.atan2(-a[1],-a[2]);return p});
+  const who={community:[-4.8,2.8,4],arkom:[6,2.8,3.4],gov:[6.8,2.8,.2],worker:[4.4,2.8,5.4]};
+  const D=[['P1 — Location',3,'Masyarakat mengusulkan lokasi alternatif bersama pendamping; persetujuan melibatkan pemerintah.',[['community','solid'],['arkom','solid'],['gov','solid']]],
+   ['P2 — Spatial Planning',3,'Masyarakat terlibat dalam lokakarya tata ruang: ukuran kavling, jalan, drainase, balai, taman bermain.',[['community','solid'],['arkom','solid']]],
+   ['P3 — Housing Typology',4,'Keluarga memilih satu dari dua alternatif tipologi hunian. Skor hanya berlaku untuk pilihan yang tersedia.',[['community','solid'],['arkom','solid']]],
+   ['P4 — Construction Technology',null,'Keterlibatan konstruksi terdokumentasi, tetapi otoritas pemilihan teknologi belum terverifikasi.',[['community','dashed'],['worker','dashed']]],
+   ['P5 — Economic Resources',null,'Ada iuran Rp300.000/bulan selama lima tahun ke Community Development Fund; distribusi kewenangan atas sumber daya belum terverifikasi.',[['community','dashed'],['gov','dashed']]]];
+  const lines=grp(w);let cur=-1;
+  const nodes=D.map((d,i)=>{const x=-9+i*4.5,z=-6.5+Math.abs(i-2)*.9,g=grp(w,x,0,z);const nd=d[1]==null;
+    for(let k=0;k<4;k++){const m=box(g,1.1,.7,1.1,0,.4+k*.8,0,nd?mat(C.unknown,{transparent:true,opacity:.18}):mat(k<d[1]?C.community:0xe3e0d6))}
+    const c=cyl(g,.95,.95,.4,0,4.1,0,mat(nd?C.unknown:C.community),20);g.userData.pick=()=>pick(i);g.userData.disc=c;
+    addLabel(d[0]+' · '+(nd?'N/D':d[1]+'/4'),V(x,4.4,z),{title:d[0],desc:d[2],status:'Skor Huntap: '+(nd?'N/D (bukan nol)':d[1]+'/4')+' · Souraja: N/D',evidence:nd?'Belum terverifikasi':AI,source:'World Habitat (2021); Arsip ARKOM'},nd?C.unknown:C.community);return g});
+  function pick(i){cur=i;[...lines.children].forEach(c=>lines.remove(c));nodes.forEach((g,k)=>g.userData.disc.scale.setScalar(k===i?1.4:1));const g=nodes[i],d=D[i];
+    d[3].forEach(([a,t])=>link(lines,who[a],[g.position.x,4.1,g.position.z],t,ACTORS[a].color,2));
+    showCard({title:d[0],desc:d[2],status:'Skor Huntap: '+(d[1]==null?'N/D':d[1]+'/4')+' · Souraja: N/D',actor:d[3].map(a=>ACTORS[a[0]].name+(a[1]==='dashed'?' ('+UNV.toLowerCase()+')':'')).join(', '),evidence:d[1]==null?'Belum terverifikasi':AI,source:'World Habitat (2021); Arsip ARKOM'})}
+  addLabel('Community',()=>ppl[1],actorCard('community'),C.community);addLabel('ARKOM',()=>ppl[3],actorCard('arkom'),C.arkom);addLabel('Government',()=>ppl[4],actorCard('gov'),C.gov);addLabel('Tenaga ahli',()=>ppl[5],actorCard('worker'),0x8c8f86);
+  return {fit:B3(-11,0,-8,11,5.5,7),view:[0,36],legend:['community','arkom','gov','solid','dashed','na'],
+    controls:D.map((d,i)=>({l:d[0],g:'p',f:()=>pick(i)})),
+    play(){nodes.forEach((g,i)=>{g.scale.y=.01;Anim.to(.6,k=>g.scale.y=Math.max(.01,k),i*.25)});D.forEach((d,i)=>Anim.after(2+i*2,()=>pick(i)))}};
+},
+/* 13 */ function(w){
+  const st=mini(w,makeHuntap,-10,0,-3,1),gr=mini(w,makeGround,10,0,-3,1);
+  const pads=[-10,10].map(x=>{const m=plate(w,9,12,x,-.1,-2,0xe0ddd2);return m});
+  const home=[[-1.6,7],[0,7.5],[1.4,7.7],[2.8,7]];
+  let fam=[];
+  function makeFam(){fam.forEach(p=>{w.remove(p);HUMANS.splice(HUMANS.indexOf(p),1)});const c=userSimulationState.context;
+    fam=people(w,[['community',home[0][0],home[0][1]],['community',home[1][0],home[1][1]],['child',home[2][0],home[2][1]]].concat(c===0?[['elderly',home[3][0],home[3][1]]]:[]),1.7)}
+  const NEEDS=[['Aksesibilitas',V(-3.6,3.4,5),[0]],['Aktivitas domestik',V(3.8,3.4,5),[]],['Kebutuhan ruang bawah',V(-4,1.2,1.5),[1]],['Biaya konstruksi',V(4,1.2,1.5),[2]],['Preferensi bentuk tradisional',V(0,4.8,2),[3]]];
+  const cards=NEEDS.map(n=>{const g=box(w,1.5,1.1,.12,n[1].x,n[1].y,n[1].z,mat(0xffffff));box(g,.6,.08,1.4,0,.2,0,mat(C.community),false);box(g,.6,.08,1.4,0,-.1,0,mat(C.huntap),false);const l=addLabel(n[0],n[1],info('Kartu kebutuhan dalam skenario ilustratif. Tidak ada skor kecocokan.',null,null,CS,'Laporan Kelompok 7'));return {g,l}});
+  addLabel('Rumah panggung · Rp60 juta',V(-10,7.2,-3),info('Akses melalui tangga; ruang bawah tersedia.','Tipologi panggung dipertahankan',null,DD,'ARKOM Indonesia (2021)'),C.community);
+  addLabel('Rumah tapak · Rp50 juta',V(10,5.2,-3),info('Akses lebih langsung; tanpa kolong panggung.','Konfigurasi panggung berubah',null,DD,'ARKOM Indonesia (2021)'),C.trans);
+  function highlight(){NEEDS.forEach((n,i)=>{const on=n[2].includes(userSimulationState.context);cards[i].g.material.color.setHex(on?C.sun:0xffffff);cards[i].g.scale.set(on?1.9:1.5,on?1.45:1.1,.12)});const c=userSimulationState.choice;pads[0].material.color.setHex(c==='stilt'?0x9fc4bb:0xe0ddd2);pads[1].material.color.setHex(c==='ground'?0xe6c3ad:0xe0ddd2)}
+  function goChoice(){const c=userSimulationState.choice;fam.forEach((p,i)=>{const x=c?(c==='stilt'?-10:10)-1.6+i*1.3:home[i][0],z=c?5:home[i][1];walk(p,x,z,2.2,i*.2)})}
+  const API={context(i){userSimulationState.context=i;userSimulationState.choice=null;makeFam();highlight();renderSim()},
+    choose(c){userSimulationState.choice=c;highlight();goChoice();renderSim()},
+    reset(){userSimulationState.context=null;userSimulationState.choice=null;makeFam();highlight();renderSim()}};
+  makeFam();highlight();
+  return {fit:B3(-15,0,-8,15,8,9),view:[0,26],legend:['community','dotted'],badge:'Interactive Scenario · ilustratif',sim:API,
+    controls:[{l:'Change Household Context',f:()=>API.context(userSimulationState.context==null?0:(userSimulationState.context+1)%4)},{l:'Choose Another Typology',f:()=>API.choose(userSimulationState.choice==='stilt'?'ground':'stilt')},{l:'Reset Decision',f:()=>API.reset()},{l:'View Actual Community Data',f:()=>go(13)}],
+    init(){goChoice()},play(){if(userSimulationState.context==null)API.context(0);else{fam.forEach((p,i)=>p.position.set(home[i][0],0,home[i][1]));goChoice()}}};
+},
+/* 14 */ function(w){
+  const N=H.choice.total,NS=H.choice.stilt,NG=H.choice.ground;
+  const slots=[];
+  for(let i=0;i<NS;i++)slots.push({x:-17+(i%2)*4,z:-13+Math.floor(i/2)*4.2,stilt:true});
+  for(let i=0;i<NG;i++)slots.push({x:-2+(i%6)*4,z:-13+Math.floor(i/6)*4.2,stilt:false});
+  plate(w,9,22,-15,-.1,-4.4,0xdbe6e0);plate(w,25,22,8,-.1,-4.4,0xeedfd5);
+  const roofShape=new THREE.Shape();roofShape.moveTo(-1.2,0);roofShape.lineTo(1.2,0);roofShape.lineTo(0,.72);
+  const roofG=new THREE.ExtrudeGeometry(roofShape,{depth:2.1,bevelEnabled:false});roofG.translate(0,0,-1.05);
+  const bodyG=new THREE.BoxGeometry(2,1,1.8),legG=new THREE.BoxGeometry(.18,.9,.18);
+  const dm=new THREE.Object3D();
+  const inst=(g,n)=>{const m=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({color:0xffffff}),n);m.castShadow=m.receiveShadow=true;w.add(m);return m};
+  const put=(m,i,x,y,z,s=1,col)=>{dm.position.set(x,y,z);dm.scale.setScalar(s);dm.updateMatrix();m.setMatrixAt(i,dm.matrix);if(col!=null)m.setColorAt(i,new THREE.Color(col));m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true};
+  const sBody=inst(bodyG,NS),sRoof=inst(roofG,NS),sLeg=inst(legG,NS*4),gBody=inst(bodyG.clone(),NG),gRoof=inst(roofG.clone(),NG);
+  function houses(hl){for(let i=0;i<NS;i++){const s=slots[i],dim=hl==='ground';put(sBody,i,s.x,1.4,s.z,1,dim?0xdddbd3:0xb49a76);put(sRoof,i,s.x,1.9,s.z,1,dim?0xd2d0c8:C.zinc);[[-.8,-.7],[.8,-.7],[-.8,.7],[.8,.7]].forEach((o,k)=>put(sLeg,i*4+k,s.x+o[0],.45,s.z+o[1],1,dim?0xd2d0c8:C.huntap))}
+    for(let i=0;i<NG;i++){const s=slots[NS+i],dim=hl==='stilt';put(gBody,i,s.x,.5,s.z,1,dim?0xdddbd3:0xd8d5cc);put(gRoof,i,s.x,1,s.z,1,dim?0xd2d0c8:C.zinc)}}
+  const people_=inst(new THREE.CylinderGeometry(.13,.2,.8,7),N*3),heads=inst(new THREE.SphereGeometry(.15,8,6),N*3);
+  const start=i=>({x:-9+(i%13)*1.55,z:12+Math.floor(i/13)*1.5});
+  const order=[];for(let i=0;i<N;i++)order.push((i*17)%N); /* campur asal keluarga, deterministik */
+  let t=0,hl=null;
+  function pose(){for(let f=0;f<N;f++){const s=slots[f],a=start(order[f]);const k=Math.max(0,Math.min(1,(t-(order[f]/N)*.35)/.65));const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      const mid={x:s.stilt?-9:2,z:10};const x=(1-e)*(1-e)*a.x+2*(1-e)*e*mid.x+e*e*s.x,z=(1-e)*(1-e)*a.z+2*(1-e)*e*mid.z+e*e*(s.z+1.65);
+      let col=k<.15?0x8d8d86:(s.stilt?C.community:C.trans);if(hl&&((hl==='stilt')!==s.stilt))col=0xd2d0c8;
+      [[-.36,0,1],[.04,.1,1],[.42,0,.7]].forEach((o,j)=>{const sc=o[2];put(people_,f*3+j,x+o[0],.42*sc,z+o[1],sc,col);put(heads,f*3+j,x+o[0],.98*sc,z+o[1],sc,col)})}}
+  houses(null);pose();
+  const la=addLabel('39 keluarga · satu kelompok netral',V(0,1.5,13.5),info('Setiap ikon = satu keluarga (bukan jumlah anggota).',null,'Proses kolaboratif yang sama',DD,'World Habitat (2021)'));
+  const ls=addLabel('Rumah panggung: 10 unit simbol',V(-15,3,-13),info('Terinspirasi gambar rumah idaman penyintas. Rp60 juta per unit, didanai AirAsia Foundation.','Tipologi dipertahankan',null,DD,'ARKOM Indonesia (2021)'),C.community);
+  const lg=addLabel('Rumah tapak: 29 unit simbol',V(8,2,-13),info('Lebih mudah diakses anggota keluarga lanjut usia. Rp50 juta per unit, didanai Pemkot Palu (24) dan PUPR (5).','Tipologi berubah',null,DD,'ARKOM Indonesia (2021)'),C.trans);
+  addLabel('Diagram distribusi, bukan site plan',V(18,0,4.5),info('Posisi rumah tidak mewakili tata letak Kampung Mamboro Perikanan.',null,null,CS,'Laporan Kelompok 7'));
+  const acc=grp(w);acc.visible=false;
+  const e1=person(acc,'elderly',-13,6.5,2.1),e2=person(acc,'elderly',4,10,2.1);e1.rotation.y=e1.userData.face=Math.PI;e2.rotation.y=e2.userData.face=Math.PI;
+  for(let i=0;i<5;i++)box(acc,2,.25,.5,-13,.12+i*.3,4.8-i*.5,mat(C.timberD));box(acc,2.6,.25,1.6,-13,1.5,1.9,mat(C.huntap));
+  arrow(acc,[4,.2,8.8],[4,.2,5],C.community,.2);
+  const a1=addLabel('Panggung: akses lewat tangga',V(-13,3.8,5),info('Ilustrasi akses.',null,null,CS,'ARKOM Indonesia (2021)')),a2=addLabel('Tapak: akses lebih langsung',V(4,3.8,10),info('Alasan terdokumentasi pilihan tapak.',null,null,DD,'ARKOM Indonesia (2021)'));a1.visible=a2.visible=false;
+  let pct=false;
+  function text(){const done=t>.99;la.visible=t<.05;ls.set(pct||done?'Panggung: 10 keluarga · 25,64%':'Rumah panggung: 10 unit simbol');lg.set(pct||done?'Tapak: 29 keluarga · 74,36%':'Rumah tapak: 29 unit simbol')}
+  function setT(v){t=v;pose();text()}
+  const run=()=>{Anim.clear();setT(0);if(reduced){setT(1);return}const a={t:0,dur:7,done:null};a.fn=()=>setT(Math.min(1,a.t/a.dur));Anim.list.push(a)};
+  const hlb=v=>{hl=hl===v?null:v;houses(hl);pose();return hl};
+  return {fit:B3(-19.5,0,-15,20,4,16),view:[22,40],legend:['community',[C.trans,'Keluarga memilih tapak']],badge:'Historical Evidence · diagram',
+    counts:{stilt:sBody.count,ground:gBody.count,families:N},
+    controls:[{l:'Play Community Decision',f:run},{l:'Pause / Lanjut',f:()=>{Anim.paused=!Anim.paused}},{l:'Replay',f:run},{l:'Highlight Stilt Houses',g:'h',f:()=>{hl=null;hlb('stilt')}},{l:'Highlight Ground Houses',g:'h',f:()=>{hl=null;hlb('ground')}},{l:'Semua',g:'h',p:1,f:()=>{hl=null;houses(null);pose()}},{l:'Show Percentages',t:1,f:on=>{pct=on;text()}},{l:'Show Accessibility Context',t:1,f:on=>{acc.visible=a1.visible=a2.visible=on}}],
+    play:run};
+},
+/* 15 */ function(w){
+  const so=mini(w,makeSouraja,-17,0,-8,.6),st=mini(w,makeHuntap,9,0,-8,1),gr=mini(w,makeGround,19,0,-4,1);
+  plate(w,10,22,-17,-.1,-8,0xe9e2d1);plate(w,9,12,9,-.1,-7,0xdfe6e3);plate(w,9,10,19,-.1,-3.5,0xeedfd5);
+  const com=people(w,[['community',-2,8],['community',0,8.8],['child',1.5,9],['elderly',3,8]],1.9),sup=people(w,[['arkom',-6,6],['gov',7,6]],1.7);
+  const dg=grp(w);const nodes=[[-4,0],[0,-2],[4,0]].map(p=>{const c=cyl(dg,1,1,.5,p[0],.25,p[1],mat(C.community),6);return c});
+  com.slice(1,2).forEach(()=>{nodes.forEach(n=>link(dg,[0,3.2,8.8],[n.position.x,.6,n.position.z],'solid',C.community,2))});
+  link(dg,[0,.6,-2],[9,5,-8],'dotted',C.community,3);link(dg,[4,.6,0],[19,4,-4],'dotted',C.community,4);
+  link(dg,[-6,3,6],[-4,.6,0],'solid',C.arkom,1.5);link(dg,[7,3,6],[4,.6,0],'solid',C.gov,1.5);
+  const layers=[['W · 0,600 · wujud',C.trans],['B · 0,899 · proksi skala',C.sun],['S · 0,000 tipologis · geometris N/D',0x55554f],['P · 0,833 Huntap · Souraja N/D',C.community]].map((l,i)=>{const x=-15+i*10;const m=plate(w,8.6,3,x,.15,14,l[1]);addLabel(l[0],V(x,.4,14),info('Lapisan dibaca terpisah dan tidak digabung menjadi satu indeks.',null,null,AI,'Laporan Kelompok 7'),l[1]);return m});
+  addLabel('Souraja · referensi',V(-17,6,-8),info('Pembanding prinsip, bukan preseden tunggal.',null,'Otoritas historis: N/D',AI,'Fitriaty et al. (2024)'),C.timber);
+  addLabel('Huntap panggung · 10 keluarga',V(9,7.2,-8),info('Satu hasil pilihan.','Tipologi dipertahankan',null,DD,'ARKOM Indonesia (2021)'),C.community);
+  addLabel('Huntap tapak · 29 keluarga',V(19,5,-4),info('Hasil pilihan alternatif.','Tipologi berubah',null,DD,'ARKOM Indonesia (2021)'),C.trans);
+  addLabel('Diagram keputusan',V(0,.8,-2),info('Lokasi, tata ruang, tipologi: domain dengan bukti.',null,null,AI,'World Habitat (2021)'),C.community);
+  function story(){const seq=[so.h,com[0],com[1],com[2],com[3],sup[0],sup[1],dg,st.h,gr.h].concat(layers);seq.forEach(o=>o.visible=false);
+    [[so.h,0],[com[0],1],[com[1],1.1],[com[2],1.2],[com[3],1.3],[sup[0],1.8],[sup[1],2],[dg,2.8],[st.h,4],[gr.h,4.6]].concat(layers.map((m,i)=>[m,5.6+i*.7])).forEach(([o,d])=>Anim.after(d,()=>o.visible=true))}
+  return {fit:B3(-22,0,-18,24,8,16),view:[20,34],legend:['community','arkom','gov','solid','dotted'],
+    controls:[{l:'Review Physical Transformation',f:()=>go(5)},{l:'Review Community Agency',f:()=>go(11)},{l:'Replay Complete Story',f:()=>{Anim.clear();story()}},{l:'Open Research Summary',f:()=>openModal('summary')},{l:'Open References',f:()=>openModal('refs')}],
+    play:story};
+}
+];
+
+/* ACTOR → CONTEXT → DECISION → FORM → CONSEQUENCE. Awalan "?" = belum terverifikasi */
+const FLOW=[
+['Kerajaan & pengrajin; keluarga penyintas, ARKOM, pemerintah','Kerajaan Kaili abad ke-19; pemulihan setelah 2018','Prakarsa kerajaan; relokasi dan rekonstruksi','Panggung memanjang; panggung kompak','Tipologi serupa, proses berbeda'],
+['Masyarakat','Kebutuhan hidup masa kini','Memilih mempertahankan atau mengubah','Produk fisik','Bentuk dan proses diuji terpisah'],
+['Penghuni (Turner; Arnstein)','Sintesis literatur','Distribusi kewenangan','W–B–S (produk)','P (proses), perluasan kelompok'],
+['Keluarga kerajaan; keluarga penyintas','Fungsi dan pengguna berbeda','?Penentu dimensi dan organisasi ruang','31,48 × 11,31 m; 36 m²','Skala dan program berbeda'],
+['Kerajaan, pengrajin; warga, ARKOM, pemerintah','Otoritas historis terbatas; pascabencana','?Otoritas desain Souraja; lokasi & tipologi Mamboro terdokumentasi','Souraja; Huntap','Partisipasi ≠ otoritas penuh'],
+['Pengrajin; tenaga konstruksi & pendamping','Teknologi rekonstruksi','?Pemilih material dan sistem','Kayu → RISHA + kayu','T_W = 0,600'],
+['Keluarga kerajaan → keluarga penyintas','Program ruang berbeda','?Penentu geometri','Memanjang → kompak (konseptual)','Proksi skala 0,899'],
+['Penghuni kedua objek','Abstraksi visual','?Alasan mempertahankan profil','Pelana ±30°, lantai terangkat','Tipologis 0,000; geometris N/D'],
+['Penghuni di ruang, teras, kolong','Iklim panas Lembah Palu','?Pihak yang meniadakan plafon','Pelana tanpa plafon','Maks. 34,6°C vs batas 29,06°C'],
+['Pengrajin; penyintas & tenaga ahli','Rekonstruksi, pelatihan','?Pemilih RISHA','Konstruksi hibrida','Transfer keterampilan'],
+['Pengguna kerajaan; keluarga','Adat dan pemerintahan; domestik dan nelayan','?Penentu denah','Zonasi hierarkis; ruang kompak','Makna mengikuti kehidupan'],
+['Warga, ARKOM, pemerintah, tenaga ahli','Relokasi mandiri kelompok','Lima domain P1–P5','Rencana permukiman & hunian','CAI 0,833 (cakupan 60%)'],
+['Satu keluarga (Anda)','Skenario kebutuhan','Panggung atau tapak','Lantai terangkat / dekat tanah','Pilihan berbeda, proses sama'],
+['39 keluarga','Dua alternatif tersedia','10 panggung; 29 tapak','Dua tipologi','Different Products, Shared Process'],
+['Masyarakat sebagai subjek','Konteks yang berubah','Menentukan perkembangan arsitektur','Souraja; panggung; tapak','Proposisi eksploratif']
+];
+
+/* ===== Aplikasi: navigasi, panel, kontrol ===== */
+let S=null,cur=0,flowTimers=[];
+const chapterOf=i=>CHAPTERS.find(c=>c[2].includes(i));
+const pad2=n=>String(n).padStart(2,'0');
+
+function buildNav(){
+  const side=$('#side'),prog=$('#progress');
+  CHAPTERS.forEach(c=>{
+    side.insertAdjacentHTML('beforeend','<h3>CHAPTER '+c[0]+' — '+c[1].toUpperCase()+'</h3>');
+    const d=document.createElement('div');d.dataset.ch=c[0];prog.appendChild(d);
+    c[2].forEach(i=>{
+      const b=document.createElement('button');b.dataset.i=i;b.innerHTML='<i>'+pad2(i+1)+'</i><span>'+SLIDES[i].t+'</span>';b.onclick=()=>go(i);side.appendChild(b);
+      const p=document.createElement('button');p.dataset.i=i;p.setAttribute('aria-label','Slide '+(i+1)+': '+SLIDES[i].t);p.title=pad2(i+1)+' '+SLIDES[i].t;p.onclick=()=>go(i);d.appendChild(p);
+    });
+  });
+}
+function srcLinks(keys){return '<ul class="src">'+keys.map(k=>{const r=REF[k];return '<li>'+(r[1]?'<a href="'+r[1]+'" target="_blank" rel="noopener">'+r[2]+'</a>':r[2])+'</li>'}).join('')+'</ul>'}
+function renderPanel(i){
+  const s=SLIDES[i];
+  const flow=FLOW[i].map((t,k)=>{const u=t[0]==='?';return '<li class="'+(u?'unv':'')+'"><b>'+['ACTOR','CONTEXT','DECISION','FORM','CONSEQUENCE'][k]+'</b><span>'+(u?t.slice(1)+' <em>— '+UNV+'</em>':t)+'</span></li>'}).join('');
+  $('#panel').innerHTML='<h2>'+s.t+'</h2><p class="sub">'+s.s+'</p><p class="caption">'+s.c+'</p>'+(i===12?'<div id="sim" class="sim"></div>':'')+
+   '<ol class="flow" aria-label="Alur aktor ke konsekuensi">'+flow+'</ol>'+
+   '<h3>ARCHITECTURAL EXPLANATION</h3><div class="explain">'+s.x.map(p=>'<p>'+p+'</p>').join('')+'</div><div class="take">'+s.take+'</div>'+
+   '<h3>RESEARCH EVIDENCE</h3>'+s.e()+'<h3>SOURCES</h3>'+srcLinks(s.r);
+  $('#panel').scrollTop=0;
+}
+function renderSim(){
+  const el=$('#sim');if(!el||!S||!S.sim)return;
+  const st=userSimulationState,ctx=['Keluarga dengan anggota lanjut usia','Keluarga yang membutuhkan ruang kolong','Keluarga dengan pertimbangan biaya','Keluarga yang memprioritaskan karakter panggung'];
+  const ask=['Pertimbangkan: bagaimana anggota lansia akan naik turun setiap hari?','Pertimbangkan: kegiatan apa yang membutuhkan ruang di bawah lantai?','Pertimbangkan: biaya terdokumentasi Rp60 juta dan Rp50 juta per unit.','Pertimbangkan: seberapa penting lantai terangkat bagi keluarga Anda?'];
+  const btn=(attr,v,label,on)=>'<button data-'+attr+'="'+v+'" aria-pressed="'+on+'">'+label+'</button>';
+  let h='<span class="tag sim">INTERACTIVE SCENARIO</span><h4>Step 01 — Pilih konteks keluarga Anda</h4><div class="opts">'+ctx.map((c,i)=>btn('ctx',i,c,st.context===i)).join('')+'</div>';
+  if(st.context!=null){h+='<h4>Step 02 — Bandingkan opsi</h4>'+table(['Aspek','Panggung','Tapak'],[['Akses','Tangga panggung','Lebih langsung'],['Ruang bawah','Tersedia','Tidak ada kolong'],['Tipologi panggung','Dipertahankan','Berubah'],['Biaya unit','Rp60 juta','Rp50 juta']])+'<p class="src">'+ask[st.context]+'</p><h4>Step 03 — Ambil keputusan</h4><div class="opts">'+btn('ch','stilt','Rumah panggung',st.choice==='stilt')+btn('ch','ground','Rumah tapak',st.choice==='ground')+'</div>'}
+  if(st.choice){h+='<h4>Step 04 — Konsekuensi arsitektural</h4><p class="out">'+(st.choice==='stilt'?'Tipe panggung dipertahankan, dengan kebutuhan akses vertikal.':'Konfigurasi panggung berubah untuk mengakomodasi kebutuhan yang berbeda.')+'</p><h4>Step 05 — Refleksi</h4><p class="out">“Both choices can emerge from the same participatory process.”</p><p class="src">Pilihan Anda tidak mengubah data historis (39 keluarga: 10 dan 29).</p>'}
+  el.innerHTML=h;
+  el.querySelectorAll('[data-ctx]').forEach(b=>b.onclick=()=>{S.sim.context(+b.dataset.ctx);$('#sim [data-ctx="'+b.dataset.ctx+'"]').focus()});
+  el.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{S.sim.choose(b.dataset.ch);$('#sim [data-ch="'+b.dataset.ch+'"]').focus()});
+}
+function renderControls(list){
+  const c=$('#controls');c.innerHTML='';
+  (list||[]).forEach(d=>{
+    if(d.note){const n=document.createElement('span');n.className='note';n.textContent=d.note;c.appendChild(n);return}
+    if(d.slider){const l=document.createElement('label');l.innerHTML=d.slider+' <input type="range" min="0" max="1" step="0.01" value="0" id="'+d.id+'">';l.querySelector('input').oninput=e=>{Anim.clear();d.f(+e.target.value)};c.appendChild(l);return}
+    const b=document.createElement('button');b.textContent=d.l;
+    if(d.t||d.g)b.setAttribute('aria-pressed',!!d.p);
+    if(d.g)b.dataset.g=d.g;
+    b.onclick=()=>{
+      if(d.t){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);d.f(on)}
+      else{if(d.g)c.querySelectorAll('[data-g="'+d.g+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));d.f()}
+    };
+    c.appendChild(b);
+  });
+}
+function legend(list){$('#legend').innerHTML=(list||[]).map(k=>{const l=typeof k==='string'?LG[k]:k;return '<span><i '+(typeof l[0]==='string'?'class="'+l[0]+'"':'style="background:'+hex(l[0])+'"')+'></i>'+l[1]+'</span>'}).join('')}
+
+function go(i){
+  i=Math.max(0,Math.min(14,i));cur=i;
+  const s=SLIDES[i],ch=chapterOf(i);
+  Anim.clear();flowTimers.forEach(clearTimeout);flowTimers=[];
+  $('#card').hidden=true;
+  $('#chapterNow').textContent='Chapter '+ch[0]+' — '+ch[1];
+  $('#slideNow').textContent=pad2(i+1)+' / 15';
+  $('#headline .num').textContent=pad2(i+1);$('#headline h1').textContent=s.t;$('#headline p').textContent=s.c;
+  document.querySelectorAll('#side button,#progress button').forEach(b=>{const n=+b.dataset.i;b.setAttribute('aria-current',n===i);b.classList.toggle('done',n<i&&!!b.closest('#progress'))});
+  $('#btnPrev').disabled=i===0;$('#btnNext').disabled=i===14;
+  renderPanel(i);
+  S=null;clearLabels();HUMANS.length=0;
+  if(GL_OK){
+    disposeWorld();world=new THREE.Group();scene.add(world);
+    S=SCENES[i](world);S.index=i;
+    $('#badge').textContent=S.badge||'Conceptual Architectural Model';
+    legend(S.legend);renderControls(S.controls);
+    const stage=$('#stage'),top=Math.max(80,$('#headline').offsetHeight+34);
+    const lh=$('#legend').offsetHeight+24;
+    frame(S.fit,S.view,{t:top,b:lh,l:stage.clientWidth<600?12:34,r:stage.clientWidth<600?12:34});
+    if(S.init)S.init();
+    $('#gl').setAttribute('aria-label','Model 3D slide '+(i+1)+'. '+s.c);
+    if(!reduced){$('#gl').animate&&$('#gl').animate([{opacity:0},{opacity:1}],{duration:600})}
+    renderSim();
+  }else{legend([]);renderControls([])}
+  try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+}
+function playScene(){
+  if(!GL_OK)return;
+  if(Anim.busy){Anim.paused=!Anim.paused;return}
+  const i=cur;go(i);Anim.clear();
+  if(S.play)S.play();
+  const li=[...document.querySelectorAll('.flow li')];
+  li.forEach((el,k)=>Anim.after(k*1.1,()=>{li.forEach(x=>x.classList.remove('on'));el.classList.add('on')}));
+  Anim.after(6.5,()=>li.forEach(x=>x.classList.remove('on')));
+}
+function openModal(kind){
+  const body=$('#modalBody');
+  if(kind==='summary')body.innerHTML='<h2>Research Summary</h2><p><b>Fokus:</b> Community Agency in Vernacular Transformation — otoritas masyarakat dalam menentukan keberlanjutan atau perubahan bentuk arsitektur vernakular.</p><p><b>Proposisi:</b> Kontinuitas proses vernakular tidak selalu menghasilkan kontinuitas bentuk vernakular.</p>'+FINAL_TABLE()+'<p>Dari 39 pilihan keluarga: 10 panggung (25,64%) dan 29 tapak (74,36%).</p><p><b>Kesimpulan:</b> Authenticity through the ability to transform. Bersifat eksploratif, bukan hubungan kausal atau peringkat autentisitas.</p>';
+  else body.innerHTML='<h2>Sources</h2><ol>'+Object.values(REF).map(r=>'<li>'+r[0]+(r[1]?' <a href="'+r[1]+'" target="_blank" rel="noopener">'+r[1]+'</a>':'')+'</li>').join('')+'</ol><p>Diagram dan tabel merupakan olahan kelompok dari sumber tersebut. Model 3D adalah Conceptual Architectural Model, bukan gambar terukur.</p>';
+  $('#modal').hidden=false;$('#modalClose').focus();
+}
+function toggleBody(cls,btn){const on=document.body.classList.toggle(cls);$(btn).setAttribute('aria-pressed',on)}
+function setAnno(){annoOn=!annoOn;$('#btnAnno').setAttribute('aria-pressed',annoOn)}
+function fullscreen(){try{if(document.fullscreenElement)document.exitFullscreen();else{const p=document.documentElement.requestFullscreen();if(p)p.catch(()=>{})}}catch(e){}}
+function setMotion(v){reduced=v;$('#btnMotion').setAttribute('aria-pressed',v);document.body.classList.toggle('reduced',v)}
+
+function start(){
+  buildNav();
+  const err=initGL();
+  if(err){const f=$('#fallback');f.hidden=false;f.innerHTML='<div><h3>Tampilan 3D tidak tersedia</h3><p>'+err+'</p><p>Seluruh narasi, data, dan sumber tetap dapat dibaca pada panel penjelasan. Gunakan Previous / Next.</p></div>';$('#badge').hidden=true;['#btnPlay','#btnReset','#btnAnno'].forEach(b=>$(b).disabled=true)}
+  $('#btnPrev').onclick=()=>go(cur-1);$('#btnNext').onclick=()=>go(cur+1);
+  $('#btnPlay').onclick=playScene;$('#btnReset').onclick=()=>{if(cur===12){userSimulationState.context=null;userSimulationState.choice=null}go(cur)};
+  $('#btnAnno').onclick=setAnno;$('#btnExpand').onclick=()=>toggleBody('expand','#btnExpand');
+  $('#btnPresent').onclick=()=>toggleBody('present','#btnPresent');$('#btnFull').onclick=fullscreen;
+  $('#btnSources').onclick=()=>openModal('refs');$('#modalClose').onclick=()=>{$('#modal').hidden=true;$('#btnSources').focus()};
+  $('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').hidden=true};
+  $('#btnMotion').onclick=()=>setMotion(!reduced);setMotion(reduced);
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.key==='Escape'){$('#modal').hidden=true;$('#card').hidden=true;return}
+    if(!$('#modal').hidden||e.target.tagName==='INPUT')return;
+    const k=e.key.toLowerCase();
+    if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+    else if(e.key===' '&&!/^(BUTTON|A)$/.test(e.target.tagName)){e.preventDefault();playScene()}
+    else if(k==='r')$('#btnReset').click();else if(k==='a')$('#btnAnno').click();else if(k==='e')$('#btnExpand').click();else if(k==='p')$('#btnPresent').click();else if(k==='f')fullscreen();
+  });
+  if(GL_OK){
+    const cv=$('#gl'),ray=new THREE.Raycaster();
+    cv.addEventListener('click',e=>{
+      const r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},camera);
+      for(const hit of ray.intersectObject(world,true)){
+        if(!hit.object.isMesh)continue;let o=hit.object,vis=true,part=null,act=null,pick=null;
+        for(;o&&o!==world;o=o.parent){if(!o.visible)vis=false;if(o.userData.actor)act=o.userData.actor;if(o.userData.pick)pick=o.userData.pick;if(PARTS.includes(o.name)&&!part)part=o.name}
+        if(!vis||part==='ground')continue;
+        if(act){selectActor(act);return}if(pick){pick();return}
+        if(part){if(S.onPart)S.onPart(null,part);else showCard(partCard(part));return}
+      }
+      $('#card').hidden=true;
+    });
+    const size=()=>{const st=$('#stage');renderer.setSize(st.clientWidth,st.clientHeight,false);LABELS.forEach(l=>l.w=0);if(S)frame()};
+    new ResizeObserver(size).observe($('#stage'));size();
+    let last=performance.now();
+    renderer.setAnimationLoop(now=>{const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;Anim.step(dt);if(S&&S.tick)S.tick(dt);
+      const b=$('#btnPlay'),t=Anim.busy?(Anim.paused?'▶ Resume':'❚❚ Pause'):'▶ Play Scene';if(b.textContent!==t)b.textContent=t;
+      applyCamera();renderer.render(scene,camera);layoutLabels()});
+    cv.addEventListener('webglcontextlost',()=>{const f=$('#fallback');f.hidden=false;f.textContent='Konteks WebGL terputus. Muat ulang halaman untuk menampilkan kembali model 3D.'});
+  }
+  const m=/^#s(\d+)$/.exec(location.hash);go(m?+m[1]-1:0);
+}
+const PART_NAME={foundation:'Foundation',columns:'Columns',beams:'Beams',floorStruct:'Floor structure',floorFinish:'Raised floor',walls:'Walls',windows:'Windows',doors:'Doors',partitions:'Interior partitions',roofStruct:'Roof structure',roofCover:'Roof covering',ceiling:'Ceiling',atticVent:'Roof ventilation',stairs:'Stairs',veranda:'Veranda',ornament:'Ornament (disederhanakan)'};
+function partCard(p){return{title:PART_NAME[p]||p,desc:'Komponen pada model konseptual.',status:{columns:'Berubah (kayu → RISHA)',beams:'Berubah (kayu → RISHA)',walls:'Bertahan (kayu) pada tipe panggung',floorFinish:'Bertahan (lantai terangkat, kayu)',ceiling:'Berubah (ada → tidak ada)',atticVent:'Berubah (ada → tidak tersedia)',roofCover:'Pelana bertahan; material tidak dikodekan'}[p]||'Tidak termasuk indikator terkode',process:p==='floorFinish'?'Tipe panggung tersedia sebagai salah satu pilihan penghuni.':null,evidence:DD+' / '+CS+' (geometri)',source:'Bassaleng (2011); Fitriaty et al. (2024)'}}
+start();
+
+</script>
+</body>
+</html>
